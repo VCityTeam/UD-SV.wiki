@@ -6,3 +6,7 @@
 ## Learning JavaScript
  * [EggHead](https://egghead.io/)
  * [JavaScript Allongé](https://leanpub.com/javascriptallongesix/read) a book
+### IDE
+ * [VSCode](https://en.wikipedia.org/wiki/Visual_Studio_Code)
+ * Atom
+ * [JetBrains](https://www.jetbrains.com/webstorm/)
