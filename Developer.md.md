@@ -5,3 +5,4 @@
 
 ## Learning JavaScript
  * [EggHead](https://egghead.io/)
+ * [JavaScript Allongé](https://leanpub.com/javascriptallongesix/read) a book
