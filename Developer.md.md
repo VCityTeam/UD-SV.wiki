@@ -1,12 +1,22 @@
-## General drives
- * Watch the webcast [The Javascript Ecosystem](https://webcast.in2p3.fr/videos-presentation_des_ecosystemes_javascript_et_web_moderne) for an overview. The slides of the presentation are available [here](http://baptiste.meurant.io/jsecosystem/#/)
- * Learn HTML5, CSS3 and JavaScript
+## General recommendations
+ * Start by learning HTML5, then CSS3 and eventually JavaScript
+ * For a general overview
+   - watch the [The Javascript Ecosystem](https://webcast.in2p3.fr/videos-presentation_des_ecosystemes_javascript_et_web_moderne) webcast
+   - alternatively read the [slides of that presentation](http://baptiste.meurant.io/jsecosystem/#/)
  * Learn to use the libraries and frameworks you need to use
 
 ## Learning JavaScript
  * [EggHead](https://egghead.io/)
  * [JavaScript Allongé](https://leanpub.com/javascriptallongesix/read) a book
+ * 
+
 ### IDE
- * [VSCode](https://en.wikipedia.org/wiki/Visual_Studio_Code)
- * Atom
- * [JetBrains](https://www.jetbrains.com/webstorm/)
+ * [VSCode](https://en.wikipedia.org/wiki/Visual_Studio_Code) (made by Micro$oft)
+ * [Atom](https://atom.io/)
+ * [WebStrom](https://www.jetbrains.com/webstorm/) by [JetBrains](https://www.jetbrains.com)
+
+## Vincent / Eric homework
+Finish the JS Tutorial section [starting from JS Objects](https://www.w3schools.com/js/js_objects.asp) of the [W3 Schools JS tutorial](https://www.w3schools.com/js/
+
+
+Read
