@@ -1,2 +1,2 @@
 - [[Developer|Developer.md]]
-- [[MinutesIndex|Minutes]]
+- [[Minutes Index|MinutesIndex]]
