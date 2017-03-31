@@ -4,12 +4,15 @@
  * **Topic**: what about using [Apache Spark](https://en.wikipedia.org/wiki/Apache_Spark) as an abstraction layer for computational models ?
 
 ## Fuzzy description of the needs
-Organizations developing Computational Models (CM) working on city related data need a data context to express their CM (Computational Model aka Filter).  
-A given CM  has some data structure input/output needs. 
-Those needs are a characteristic of the considered CM and each CM should be conceived has requiring its own specific input and output Data Models (DMs).
-When the CM will be executed the CM will concretely access some Data Repository (DR) at which point the data model interface between the DM of the CM should better match with the DM of the DR.
-  
-The concern of the CM producer is to interface (through some data access API) with the data at an abstraction level that enables code recycling. For example it shouldn't bee the CM provider concern to deal with the data repository specifics/details belonging to data logical or even physical model.
+Consider an organization developing Computational Models (CM aka Filter) working on city related data. Such an organization is facing different challenges:
+ 1. The [**CM type signature**](https://en.wikipedia.org/wiki/Type_signature)
+   A given CM (Computational Model aka Filter) needs a data context in order to be executed: it requires/relies/assumes that the data it will be provided with at execution time will fulfill/respect/provide some data structures (distinct for both input and output). 
+   Those needs are a characteristic of the considered CM and each CM should be conceived has requiring its own specific input and output Data Models (DMs).
+   When the CM will be executed the CM will concretely access some Data Repository (DR) at which point the data model interface between the DM of the CM should better match with the DM of the DR. The challenge is then: **through which description/mechanism does one assert (statically or dynamically) the alignment/fitting of the CM and DR models ?**
+  2. **Abstracting the CM/DR interface**
+   The CM type signature says nothing about (doesn't require) the implementation details of the CM. 
+   Yet, a concrete CM implementation not only relies on its input/output data models but it also relies on the behavior associated to such data models (in C/C++ is the distinction between the [function prototype](https://en.wikipedia.org/wiki/Function_prototype) and the function definition/body). 
+   The concern of the CM producer is to **interface, through some data access API, with the data at an abstraction level that enables code recycling**. For example it shouldn't bee the CM provider concern to deal with the data repository specifics/details belonging to data logical or even physical model.
   
 
 ## How to specify the information model
