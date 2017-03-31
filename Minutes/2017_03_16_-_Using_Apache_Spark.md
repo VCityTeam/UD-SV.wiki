@@ -3,6 +3,15 @@
  * Date: 2017 / 03 / 16
  * **Topic**: what about using [Apache Spark](https://en.wikipedia.org/wiki/Apache_Spark) as an abstraction layer for computational models ?
 
+## Fuzzy description of the needs
+Organizations developing Computational Models (CM) working on city related data need a data context to express their CM (Computational Model aka Filter).  
+A given CM  has some data structure input/output needs. 
+Those needs are a characteristic of the considered CM and each CM should be conceived has requiring its own specific input and output Data Models (DMs).
+When the CM will be executed the CM will concretely access some Data Repository (DR) at which point the data model interface between the DM of the CM should better match with the DM of the DR.
+  
+The concern of the CM producer is to interface (through some data access API) with the data at an abstraction level that enables code recycling. For example it shouldn't bee the CM provider concern to deal with the data repository specifics/details belonging to data logical or even physical model.
+  
+
 ## How to specify the information model
 
 ### Do not contaminate your information model: data interoperatibility
