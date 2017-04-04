@@ -19,7 +19,9 @@ Consider an organization developing Computational Models (CM aka Filter) working
    Additionally this says nothing of possible behaviors attached/associated with such data models: 
      * the behavior associated to the data structure when one does numerical simulations  
      * or more simply of behavioral decoration (e.g. with the [visitor technique](https://en.wikipedia.org/wiki/Visitor_pattern)). 
-   The concern of the CM producer is to **interface, through some data access API, with the data at an abstraction level that enables code recycling**. For example it shouldn't bee the CM provider concern to deal with the data repository specifics/details belonging to data logical or even physical model.
+   The concern of the CM producer is to **interface, through some data access API, with the data at an abstraction level that enables code recycling**. For example it shouldn't be the CM provider concern:
+    - to deal with the data repository specifics/details belonging to data logical or even physical model
+    - to hardwire in the CM code some given database query language requests (e.g. `SQL` and/or "spatial SQL"). 
   
 
 ## How to specify the information model
