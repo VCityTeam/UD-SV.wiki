@@ -16,4 +16,4 @@
  * [WebStrom](https://www.jetbrains.com/webstorm/) by [JetBrains](https://www.jetbrains.com)
 
 ## Vincent / Eric homework
-Finish the JS Tutorial section [starting from JS Objects](https://www.w3schools.com/js/js_objects.asp) of the [W3 Schools JS tutorial](https://www.w3schools.com/js/
+Finish the JS Tutorial section [starting from JS Objects](https://www.w3schools.com/js/js_objects.asp) of the [W3 Schools JS tutorial](https://www.w3schools.com/js/)
