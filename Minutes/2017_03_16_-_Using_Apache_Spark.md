@@ -3,7 +3,7 @@
  * Date: 2017 / 03 / 16
  * **Topic**: what about using [Apache Spark](https://en.wikipedia.org/wiki/Apache_Spark) as an abstraction layer for computational models ?
 
-## Fuzzy presentation of the  
+## Fuzzy presentation of the [needs](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Needs/EarlyNeeds.md) 
 
 ## How to specify the information model
 
