@@ -1,9 +1,11 @@
 ## Meeting description
- * Attendees: Emmanuel Coquery, Eric Boix
+ * Attendees: Emmanuel Coquery (ECO), Eric Boix (EBO)
  * Date: 2017 / 03 / 16
  * **Topic**: what about using [Apache Spark](https://en.wikipedia.org/wiki/Apache_Spark) as an abstraction layer for computational models ?
 
-## Fuzzy presentation of the [needs](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Needs/EarlyNeeds.md) 
+## EBO does some illustration of the [needs](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Needs/EarlyNeeds.md) (lots of hand waving and wishful thinking)
+
+Then (the) ECO answers :-)
 
 ## How to specify the information model
 
@@ -30,39 +32,40 @@ When specifying a data model, the data community prefers to use Infoset (referen
  * UML is not well suited to describe behavior (e.g. algorithm).
  * UML only allows for binary relationship. Ternary relationships (e.g. the triplet (student, teacher, teaching period) will thus be represented as an objet (which stands at the opposite of the relational model design choice where there are no objects). And one cannot (should not?) add a behavior to an UML ternary relationship.
 
+## What about treatment pipeline ?
+The need: 
+ * les traitements sont dans des langages hétérogènes (Python, Java, C++...) 
+ * je veux executer des traitements en batch 
+ * les composer dans des worflow (ecrit à la main si il le faut)
+ * en declencher certains depuis l'interface client...
 
+Réponse:
+* Talend fait du workflow.
+* Spark a un moteur de workflow mais qui n'est pas graphique.
 
-La generation de code est une occasion de venir melanger des modeles.
+## Concerning Hadoop + Apache Spark deployment
+ * For a desktop used as an Spark development context (while aiming a cluster deployment): take a "sandbox" (pre-packaged virtual machine)
+ * For the real deployment consider a "Hadoop distribution" e.g. [Cloudera](https://en.wikipedia.org/wiki/Cloudera), [HortonWorks](https://hortonworks.com/). Such a distribution packages HDFS (Hadoop File System), Hadoop Map reduce, includes, Hadoop (which includes Spark), notebooks, a galaxy of components... 
+ * Such a distribution provides
+   - gerer un cluster (avec la reprise d'incident en cas de crash calcul ou perte de donnees i.e. avec de la replication)
+   - il faut un ETL pour charger ta donnee
+   - repartir la donnée de maniere transparente
+   - gerer les difficultés d'interconnection reseau
+ * Le job de Spark est d'effectuer des jobs de manière distribuée. Mais avec Spark viennent des facilitateurs.
 
-Aller voir les mixing
+### Hadoop learning curve
+ * le ticket d'entree pour un tutorial dans la sandbox (30h de cours pour etre degrossi)
+ * ces plateformes ne sont pas tout a fait matures (si il faut la version 3.2.5 d'un package particulier alors cela peut etre tres compliqué).
+ * il y a un ticket d'entree pour faire des choses qui ont du sens. Par exemple dans le Tutoriel pour faire du Kafka un composant est prepackagé pour un numéro de port un peu exotique et le composant suivant ne le
+trouvera pas dans la distribution choisie...
 
-Question: assemblage (pipeline) de briques de traitement (eventuellement
-  avec des ou chaque modele dans le
-    langage qui te plait
-
-Cloudera, HortonWorks: distribution Hadoop (ce qui inclut Spark)
- qui est plus que HDFS (Hadoop FIle system) et Hadoop Map reduce,
- avec des notebook et toute une galaxie de composant.
-Pour un mono post on prend une sandbox (machine virtuelle pres packagee)
-dont l'objectif est le developpement pour passer sur du cluster.
-
-Moteurs d'ETL:
+## ETL engines:
  * Talend (execution engine is based on java)
    - base version is free (open source)
-   - Entrprise version work on servers (not open source)
- * 
+   - Enterprise version work on servers (not open source)
+ * Le Grand Lyon (allexandro) utilise Kafka avec des exctrateurs dans son ecosysteme Hadoop
 
-Talend fait du workflow.
-MyExperiment.
-
-Spark est un moteur de workflow qui n'est pas graphique.
-
-Je veux :
- * executer des traitements
-
-
-ON peut voir Hadoop comme une abstraction des donnees. Cependant il faut
-faire attention pour le passage a l'echelle lorsque les donnees sont distribuees. If I have an algorithm that is not distributable then having distributed data
+ON peut voir Hadoop comme une abstraction des donnees. On ne doit pas se preoccuper d'ou les donnees sont stockees. Cependant il faut faire attention pour le passage a l'echelle lorsque les donnees sont distribuees. If I have an algorithm that is not distributable then having distributed data
 won't help. Big data means distributing the algorithm for them to be local. 
 This is what map-reduce constrains you to do (a reduce happens on one machine
 with mostly one cpu).
@@ -70,33 +73,11 @@ ONe must thus think at first the distribution of the data together with the
 alroithm. When collecting the result of the first stage distributed computation
 one should not kill the network.
 
-On veut une distribution Hadoop avec eventuellement Spark:
- - gerer un cluster (avec la reprise d'incident en cas de crash calcul ou
-   perte de donnees i.e. avec de la replication)
- - il faut un ETL pour charger ta donnee
- - reaprtir la donne de matiere transparente
- - gerer la merde des interconnection reseau
-
-Le GL (allexandro) utilise Kafka avec des exctrateurs dans son ecosysteme 
-Hadoop. On ne doit pas se preoccuper d'ou les donnees sont stockees
-
-Attention:
- - le ticket d'entree dans la sandbox (30h de cours pour etre degrossi)
- - ces plateformes ne sont pas tout a fait matures (si il faut la version
-   3.2.5 d'un package particulier alors cela peut etre tres compliqué).
- - il y a un ticket d'entree pour faire des choses qui ont du sens.
- 
-Exmple dans le Tutoriel pour faire du Kafka un composant est prepackagé 
-pour un numéro de port un peu exotique et le composant suivant ne le
-trouvera pas dans la distrib choisie...
-
 Warning: hadoop reunifie que des bases de donnees qui sont toutes tabulaires.
 Si dans le paquet y'a du RDF alors l'abstraction ne machera pas.
 
 JDBC fait des access en java sur des bases de donnees relationnelles
 
-Le job de sparc est d'effectuer des jobs distribuer. Mais avec Spark viennent
-des facilitateurs.
 
 La maniere d'acceder a un graphe est tres different de l'acces a un graphe.
 Les couches d'abstraction ne serviront pas a masquer l'usage (qui est
