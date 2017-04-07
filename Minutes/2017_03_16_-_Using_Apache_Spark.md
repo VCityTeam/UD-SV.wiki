@@ -43,7 +43,28 @@ Réponse:
 * Talend fait du workflow.
 * Spark a un moteur de workflow mais qui n'est pas graphique.
 
-## Concerning Hadoop + Apache Spark deployment
+## Concerning Hadoop + Apache Spark 
+
+### Philosophy
+One can consider (it is part of the [needs](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Needs/EarlyNeeds.md#chalenge-4-from-treatment-data-model-to-data-bindings) to think it that way) that Hadoop/Spark as a mean for abstracting data. In particular a user might wish not to worry about the physical and logical (where the data is and how it is stored). Although it might be convenient at first, at some point of the production process such "implementation details" will present themselves at solid hindrances/obstacles for scaling up.
+
+For example if the algorithm of a treatment is sequential and cannot be parallelized (to be distributed/gridified) then having distributed data won't help. Big data means not only distributing the data but distributing the algorithm as well (under constraint of keeping computations local). This is what map-reduce constrains you to do (a reduce happens on one machine with mostly one cpu).
+
+Another example where abstraction layers won't suffice to  ne serviront pas a masquer l'usage (qui est
+different et que je veux en faire).
+Cependant l'essentiel des donnes sont aujourd'hui tabulaires.
+JSON permet de representer un bout d'arbre mais avec une structure tres
+rigide (arbres, avec un nombre non prescrit de branche, mais tres regulier).
+Note toto.building.wall[i]
+Cela va bien vivre avec des Spark. 
+
+Des donnees tres regulieres (arbre binaire) mais de profondeur arbitraires
+sont par contre pas mapable facilement sur du Spark.
+
+
+Although early optimization is the root of evil, you must still think early enough about the distribution of the data together with the algorithm. At least this efficiency/scale up issue should be articulated with the abstract model (in order to produce the logical model). Because e.g. when collecting the result of the first stage distributed computation one should not kill the network...
+
+### Deployment
  * For a desktop used as an Spark development context (while aiming a cluster deployment): take a "sandbox" (pre-packaged virtual machine)
  * For the real deployment consider a "Hadoop distribution" e.g. [Cloudera](https://en.wikipedia.org/wiki/Cloudera), [HortonWorks](https://hortonworks.com/). Such a distribution packages HDFS (Hadoop File System), Hadoop Map reduce, includes, Hadoop (which includes Spark), notebooks, a galaxy of components... 
  * Such a distribution provides
@@ -52,6 +73,7 @@ Réponse:
    - repartir la donnée de maniere transparente
    - gerer les difficultés d'interconnection reseau
  * Le job de Spark est d'effectuer des jobs de manière distribuée. Mais avec Spark viennent des facilitateurs.
+ * LIRIS can provide hosting in the openstack context (refer to Romain said ECO) with a limited (should not impact on teaching course) amount of disk space. Check also with the INSA side of LIRIS.
 
 ### Hadoop learning curve
  * le ticket d'entree pour un tutorial dans la sandbox (30h de cours pour etre degrossi)
@@ -65,14 +87,6 @@ trouvera pas dans la distribution choisie...
    - Enterprise version work on servers (not open source)
  * Le Grand Lyon (allexandro) utilise Kafka avec des exctrateurs dans son ecosysteme Hadoop
 
-ON peut voir Hadoop comme une abstraction des donnees. On ne doit pas se preoccuper d'ou les donnees sont stockees. Cependant il faut faire attention pour le passage a l'echelle lorsque les donnees sont distribuees. If I have an algorithm that is not distributable then having distributed data
-won't help. Big data means distributing the algorithm for them to be local. 
-This is what map-reduce constrains you to do (a reduce happens on one machine
-with mostly one cpu).
-ONe must thus think at first the distribution of the data together with the
-alroithm. When collecting the result of the first stage distributed computation
-one should not kill the network.
-
 Warning: hadoop reunifie que des bases de donnees qui sont toutes tabulaires.
 Si dans le paquet y'a du RDF alors l'abstraction ne machera pas.
 
@@ -80,16 +94,6 @@ JDBC fait des access en java sur des bases de donnees relationnelles
 
 
 La maniere d'acceder a un graphe est tres different de l'acces a un graphe.
-Les couches d'abstraction ne serviront pas a masquer l'usage (qui est
-different et que je veux en faire).
-Cependant l'essentiel des donnes sont aujourd'hui tabulaires.
-JSON permet de representer un bout d'arbre mais avec une structure tres
-rigide (arbres, avec un nombre non prescrit de branche, mais tres regulier).
-Note toto.building.wall[i]
-Cela va bien vivre avec des Spark. 
-
-Des donnees tres regulieres (arbre binaire) mais de profondeur arbitraires
-sont par contre pas mapable facilement sur du Spark.
 
 La sandvox de base 8G
 16Go
@@ -99,5 +103,3 @@ Il y a une version Docker peut demarer la sandbox HortonWorks.
 Sous macOS Docker necessite une machine virtuelle linux.
 Hyperkit est installé par DOcker sous macos.
 
-LIRIS peu fournir un contexte dans l'openstack (voir Romain)
-Il existe aussi des choses a l'INSA.
