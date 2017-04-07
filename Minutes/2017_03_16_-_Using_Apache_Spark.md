@@ -39,7 +39,7 @@ The need:
  * les composer dans des worflow (ecrit à la main si il le faut)
  * en declencher certains depuis l'interface client...
 
-Réponse:
+Answer:
 * Talend fait du workflow.
 * Spark a un moteur de workflow mais qui n'est pas graphique.
 
@@ -57,7 +57,10 @@ One last example: Hadoop allows to re-unify databases that are all tabular. If a
 Although early optimization is the root of evil, you must still think early enough about the distribution of the data together with the algorithm. At least this efficiency/scale up issue should be articulated with the abstract model (in order to produce the logical model). Because e.g. when collecting the result of the first stage distributed computation one should not kill the network...
 
 ### Deployment
- * For a desktop used as an Spark development context (while aiming a cluster deployment): take a "sandbox" (pre-packaged virtual machine)
+ * For a desktop used as an Spark development context (while aiming a cluster deployment): take a "sandbox" (pre-packaged virtual machine). Requirements: 
+   * 16Go of RAM (de facto although a basic sandbox is 8G).
+   * Virtual box (Oracle)
+ * There is a Docker version of an HortonWorks sandbox (on OSX docker requires a linux virtual machine a note that Docker install will pull [Hyperkit](https://github.com/docker/hyperkit) on OSX).
  * For the real deployment consider a "Hadoop distribution" e.g. [Cloudera](https://en.wikipedia.org/wiki/Cloudera), [HortonWorks](https://hortonworks.com/). Such a distribution packages HDFS (Hadoop File System), Hadoop Map reduce, includes, Hadoop (which includes Spark), notebooks, a galaxy of components... 
  * Such a distribution provides
    - gerer un cluster (avec la reprise d'incident en cas de crash calcul ou perte de donnees i.e. avec de la replication)
@@ -78,18 +81,3 @@ trouvera pas dans la distribution choisie...
    - base version is free (open source)
    - Enterprise version work on servers (not open source)
  * Le Grand Lyon (allexandro) utilise Kafka avec des exctrateurs dans son ecosysteme Hadoop
-
-
-JDBC fait des access en java sur des bases de donnees relationnelles
-
-
-La maniere d'acceder a un graphe est tres different de l'acces a un graphe.
-
-La sandvox de base 8G
-16Go
-virtual box
-
-Il y a une version Docker peut demarer la sandbox HortonWorks.
-Sous macOS Docker necessite une machine virtuelle linux.
-Hyperkit est installé par DOcker sous macos.
-
