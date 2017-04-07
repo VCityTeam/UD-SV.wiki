@@ -50,17 +50,9 @@ One can consider (it is part of the [needs](https://github.com/MEPP-team/RICT/bl
 
 For example if the algorithm of a treatment is sequential and cannot be parallelized (to be distributed/gridified) then having distributed data won't help. Big data means not only distributing the data but distributing the algorithm as well (under constraint of keeping computations local). This is what map-reduce constrains you to do (a reduce happens on one machine with mostly one cpu).
 
-Another example where abstraction layers won't suffice to  ne serviront pas a masquer l'usage (qui est
-different et que je veux en faire).
-Cependant l'essentiel des donnes sont aujourd'hui tabulaires.
-JSON permet de representer un bout d'arbre mais avec une structure tres
-rigide (arbres, avec un nombre non prescrit de branche, mais tres regulier).
-Note toto.building.wall[i]
-Cela va bien vivre avec des Spark. 
+Another example where abstraction layers won't suffice to mask some usage constraint is when the data miss regularity (i.e. to "different" to fit into tabular frames). JSON provides some freedom to represent "pieces of trees" but still impose some regularity constraints on the tree (fix or at least bounded number of children for a given node and with fix depth). One can for example refer to `CityOne.building[i].wall[j]`). But one cannot hope to describe graphs in a manner that would be "mapable" to Spark...
 
-Des donnees tres regulieres (arbre binaire) mais de profondeur arbitraires
-sont par contre pas mapable facilement sur du Spark.
-
+One last example: Hadoop allows to re-unify databases that are all tabular. If among the set of databases that we would like Hadoop to abstract there is e.g. some RDF data then the abstraction will not be possible;
 
 Although early optimization is the root of evil, you must still think early enough about the distribution of the data together with the algorithm. At least this efficiency/scale up issue should be articulated with the abstract model (in order to produce the logical model). Because e.g. when collecting the result of the first stage distributed computation one should not kill the network...
 
@@ -87,8 +79,6 @@ trouvera pas dans la distribution choisie...
    - Enterprise version work on servers (not open source)
  * Le Grand Lyon (allexandro) utilise Kafka avec des exctrateurs dans son ecosysteme Hadoop
 
-Warning: hadoop reunifie que des bases de donnees qui sont toutes tabulaires.
-Si dans le paquet y'a du RDF alors l'abstraction ne machera pas.
 
 JDBC fait des access en java sur des bases de donnees relationnelles
 
