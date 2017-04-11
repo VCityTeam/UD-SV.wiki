@@ -11,6 +11,7 @@
 
 ## Learning AngularJS
  * [EggHead's Eggly introduction series](https://egghead.io/lessons/angularjs-building-an-angular-app-eggly-review)
+ * [EggHead's architecture introduction](https://egghead.io/courses/angularjs-application-architecture)
 
 ### IDE recommendable for JS 
  * [VSCode](https://en.wikipedia.org/wiki/Visual_Studio_Code) (made by Micro$oft)
