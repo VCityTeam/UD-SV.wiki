@@ -39,7 +39,7 @@ Attendees: JGA, EBO
  * Extract the domain size from db with `bozo=# select ST_extent(geom) from lyon;`
  * Edit Flask configuration file `Bozo/building-server/conf/building.yml`:
    - ...
- * Assert the [REST API|https://en.wikipedia.org/wiki/Representational_state_transfer] is effective 
+ * Assert the [REST API|https://en.wikipedia.org/wiki/Representational_state_transfer] is effective by opening `http://localhost:8080`
 
 ### Prepare the data for a quad-tree display (JGA specific)
  * `python building-server-processdb.py conf/building.yml lyon`
@@ -48,6 +48,7 @@ Attendees: JGA, EBO
      [App.py|https://github.com/Oslandia/building-server/blob/3d-tiles/building_server/app.py]
    - Conversion SQL to client content is defined in [database.py|https://github.com/Oslandia/building-server/blob/3d-tiles/building_server/database.py]
 
-### Launch the http server
+### Launch the server side (http server)
  * Edit bulding.uwsgi.yml (refer to result)
    - Shell: `uwsgi --yml conf/building.uwsgi.yml --http-socket :9090`
+ * Assert all is well by opening `http://localhost:8080/examples/planar.html`
