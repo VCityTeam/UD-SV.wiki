@@ -30,29 +30,24 @@ Attendees: JGA, EBO
  * `git clone https://github.com/Oslandia/building-server.git`
  * `git checkout 3d-tiles` (the "correct" branch is not the master) 
  * `cd building-server/`
-  287  virtualenv -p /usr/local/Cellar/python3/3.6.1/bin/python3 venv
-  288  . venv/bin/activate
-  289  pip install --upgrade setuptools
-  290  pip install -e .
+ * `virtualenv -p /usr/local/Cellar/python3/3.6.1/bin/python3 venv`
+ * `. venv/bin/activate`
+ * `pip install --upgrade setuptools`
+ * `pip install -e .`
 
+### Configure the flask server
+ * Extract the domain size from db with `bozo=# select ST_extent(geom) from lyon;`
+ * Edit Flask configuration file `Bozo/building-server/conf/building.yml`:
+   - ...
+ * Assert the [REST API|https://en.wikipedia.org/wiki/Representational_state_transfer] is effective 
 
-#### Configure the flask server
- Extract the domain size from db
- bozo=# select ST_extent(geom) from lyon;
-
-Edit Flask configuration file:
-Bozo/building-server/conf/building.yml
-
-### Prepare the data for a quad-tree display
-python building-server-processdb.py conf/building.yml lyon
-
-Notes:
- - http gateway code is in
-    https://github.com/Oslandia/building-server/blob/3d-tiles/building_server/app.py
- - conversinon SQL to client content is defined in
-   https://github.com/Oslandia/building-server/blob/3d-tiles/building_server/database.py
+### Prepare the data for a quad-tree display (JGA specific)
+ * `python building-server-processdb.py conf/building.yml lyon`
+ * Notes:
+   - http gateway code is in
+     [App.py|https://github.com/Oslandia/building-server/blob/3d-tiles/building_server/app.py]
+   - Conversion SQL to client content is defined in [database.py|https://github.com/Oslandia/building-server/blob/3d-tiles/building_server/database.py]
 
 ### Launch the http server
-Edit bulding.uwsgi.yml (refer to result)
-
-Shell: uwsgi --yml conf/building.uwsgi.yml --http-socket :9090
+ * Edit bulding.uwsgi.yml (refer to result)
+   - Shell: `uwsgi --yml conf/building.uwsgi.yml --http-socket :9090`
