@@ -24,12 +24,6 @@ Attendees: JGA, EBO
  * Same question for UDV data !
    - demander a FPE
   
-clone de itowns
-npm install
-npm run build
-ou npm start et aller voir le localhost 8080
-
-
 # Install notes for OSX users
 
 ### Install pre-requisite tools
@@ -97,10 +91,14 @@ will compute the bounding boxes out of the content of the pointed table within t
      [App.py](https://github.com/Oslandia/building-server/blob/3d-tiles/building_server/app.py)
    - Conversion SQL to client content is defined in [database.py](https://github.com/Oslandia/building-server/blob/3d-tiles/building_server/database.py)
 
-### Launch the iTowns server
-
- * Assert all is well by opening `http://localhost:8080/examples/planar.html`
-
+### Launch a local iTowns server
+````
+cd <somewhere>
+git clone https://github.com/iTowns/itowns2.git
+cd itowns2
+npm install
+````
+Now either open `itowns2/index.html` file with your browser or alternatively run `npm start` and open `http://localhost:8080/examples/planar.html` with your browser.
 
 # For Ubuntu users
 
