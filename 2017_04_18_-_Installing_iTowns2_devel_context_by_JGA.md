@@ -91,7 +91,7 @@ Attendees: JGA, EBO
  * `git clone https://github.com/Oslandia/building-server.git`
  * `cd building-server`
  * `git checkout 3d-tiles` (the "correct" branch is not the master) 
- * `virtualenv -p /usr/local/Cellar/python3/3.6.1/bin/python3 venv`
+ * `virtualenv venv`
  * `. venv/bin/activate`
  * `pip install --upgrade setuptools`
  * `pip install -e .`
