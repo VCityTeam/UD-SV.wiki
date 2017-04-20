@@ -23,8 +23,10 @@ Attendees: JGA, EBO
  * The data file given by JGA `LYON_6EME_BATI_2012_SplitBuildings.gml originally comes from Grand Lyon OpenData (with some Frédéric Pédrinis "enhancements")
  * `git clone https://github.com/Oslandia/citygml2pgsql` 
  * Follow the [install notes](https://github.com/Oslandia/citygml2pgsql#usage) (within the Usage section)
+
    `citygml2pgsql.py "LYON_6EME_BATI_2012_SplitBuildings.gml" 2 3946 geom lyon |  psql bozo`
  * Assert there is some content in the DB
+
     `psql bozo` and `bozo=# select count(*) from lyon;`
 
 ## Install the http server
