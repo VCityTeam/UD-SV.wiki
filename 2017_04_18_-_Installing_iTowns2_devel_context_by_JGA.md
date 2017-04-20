@@ -89,6 +89,7 @@ Attendees: JGA, EBO
 ## Install the http server
  * We follow the install lines of [Oslandia's 3D tiles](https://github.com/Oslandia/building-server/tree/3d-tiles)
  * `git clone https://github.com/Oslandia/building-server.git`
+ * `cd building-server`
  * `git checkout 3d-tiles` (the "correct" branch is not the master) 
  * `cd building-server/`
  * `virtualenv -p /usr/local/Cellar/python3/3.6.1/bin/python3 venv`
