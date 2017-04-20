@@ -10,10 +10,15 @@ Attendees: JGA, EBO
   
 # Install notes for OSX users
 
-## Install the Data Base
- * The infrastructure:
+### Install pre-requisite tools
+ * The data base packages 
    - `brew install postgis` (that will pull postGRE)
+ * Python tools
    - `brew install python3` (note: python2.7 is also required)
+   - `unset PYTHONPATH && pip3 install virtualenv`
+   - `pip install lxml` might be required
+
+### Initialize and prepare the Data Base
  * `initdb /usr/local/var/postgres -E utf8`
  * `postgres -D /usr/local/var/postgres` (for launching a server)
  * createdb bozo
@@ -26,11 +31,9 @@ Attendees: JGA, EBO
     - bozo=# alter user myuser with superuser;
     - bozo=# \q`  (or use CTRL d equivalently)
     ````
-### Concerning Python:
- * `unset PYTHONPATH && pip3 install virtualenv`
- * `pip install lxml` might be required
 
-## Upload data
+
+### Upload data to data base
  * The data file given by JGA `LYON_6EME_BATI_2012_SplitBuildings.gml originally comes from Grand Lyon OpenData (with some Frédéric Pédrinis "enhancements")
  * `git clone https://github.com/Oslandia/citygml2pgsql` 
  * `./citygml2pgsql.py -l LYON_6EME_BATI_2012_SplitBuildings.gml`
@@ -39,6 +42,11 @@ Attendees: JGA, EBO
 
     `psql bozo` and `bozo=# select count(*) from lyon;`
 
+### Add bounding box data to database (JGA specific)
+JGA specific quad-tree based display uses a hierarchy of bounding boxes. 
+The command
+   `python building-server-processdb.py conf/building.yml lyon`
+will compute the bounding boxes out of the content of the pointed table within the concerned database and push the resulting hierarchy of bounding box data to a corresponding new table (named with a trailing `_bbox`) within that database.
 ## Install the http server
  * The http server is based on [flask](http://flask.pocoo.org/). Note: the http server could also be configured to be Apache server.
  * We follow the install lines of [Oslandia's 3D tiles](https://github.com/Oslandia/building-server/tree/3d-tiles)
@@ -58,11 +66,6 @@ Attendees: JGA, EBO
  * Edit Flask configuration file `Bozo/building-server/conf/building.yml`:
    - ...
  * Assert the [REST API|https://en.wikipedia.org/wiki/Representational_state_transfer] is effective by opening `http://localhost:8080`
-
-### Prepare the data for a quad-tree display (JGA specific)
-The command
-   `python building-server-processdb.py conf/building.yml lyon`
-will compute the bounding boxes out of the content of the pointed table within the concerned database and push the resulting hierarchy of bounding box data to a corresponding new table (named with a trailing `_bbox`) within that database.
 
 ### Launch the server side (REST server)
  * Edit bulding.uwsgi.yml (refer to result)
