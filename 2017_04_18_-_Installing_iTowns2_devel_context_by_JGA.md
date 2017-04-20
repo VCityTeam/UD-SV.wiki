@@ -1,5 +1,7 @@
 Attendees: JGA, EBO
 
+# For OSX users
+
 ## Install the Data Base
  * The infrastructure:
    - `brew install postgis` (that will pull postGRE)
@@ -13,6 +15,65 @@ Attendees: JGA, EBO
    - bozo=# create user myuser with password 'password';
    - bozo=# alter user myuser with superuser;
 ### Concerning Python:
+ * `unset PYTHONPATH && pip3 install virtualenv`
+ * `pip install lxml` might be required
+
+## Upload data
+ * The data file given by JGA `LYON_6EME_BATI_2012_SplitBuildings.gml originally comes from Grand Lyon OpenData (with some Frédéric Pédrinis "enhancements")
+ * `git clone https://github.com/Oslandia/citygml2pgsql` 
+ * Follow the install notes
+ * `citygml2pgsql.py "LYON_6EME_BATI_2012_SplitBuildings.gml" 2 3946 geom lyon |  psql bozo`
+ * Assert there is some content in the DB
+ * `psql bozo` and `bozo=# select count(*) from lyon;`
+
+## Install the http server
+ * The http server is based on [flask|http://flask.pocoo.org/]. Note: the http server could also be configured to be Apache server.
+ * We follow the install lines of [Oslandia's 3D tiles|https://github.com/Oslandia/building-server/tree/3d-tiles]
+ * `git clone https://github.com/Oslandia/building-server.git`
+ * `git checkout 3d-tiles` (the "correct" branch is not the master) 
+ * `cd building-server/`
+ * `virtualenv -p /usr/local/Cellar/python3/3.6.1/bin/python3 venv`
+ * `. venv/bin/activate`
+ * `pip install --upgrade setuptools`
+ * `pip install -e .`
+
+### Configure the flask server
+ * Extract the domain size from db with `bozo=# select ST_extent(geom) from lyon;`
+ * Edit Flask configuration file `Bozo/building-server/conf/building.yml`:
+   - ...
+ * Assert the [REST API|https://en.wikipedia.org/wiki/Representational_state_transfer] is effective by opening `http://localhost:8080`
+
+### Prepare the data for a quad-tree display (JGA specific)
+ * `python building-server-processdb.py conf/building.yml lyon`
+ * Notes:
+   - http gateway code is in
+     [App.py|https://github.com/Oslandia/building-server/blob/3d-tiles/building_server/app.py]
+   - Conversion SQL to client content is defined in [database.py|https://github.com/Oslandia/building-server/blob/3d-tiles/building_server/database.py]
+
+### Launch the server side (http server)
+ * Edit bulding.uwsgi.yml (refer to result)
+   - Shell: `uwsgi --yml conf/building.uwsgi.yml --http-socket :9090`
+ * Assert all is well by opening `http://localhost:8080/examples/planar.html`
+
+
+# For Linux Ubuntu users
+
+## Install the Data Base
+ * The infrastructure:
+   - `sudo apt-get install postgis` (that will pull postGRE)
+   - `sudo apt-get install python3` (note: python2.7 is also required)
+ * `sudo service postgresql start`
+ * `sudo su - postgres` (for launching a server)
+ * createdb bozo
+ * psql bozo
+   - bozo=# create extension postgis;
+   - bozo=# create table lyon(gid serial primary key, geom GEOMETRY('MULTIPOLYGONZ', 3946));
+   - bozo=# create user myuser with password 'password';
+   - bozo=# alter user myuser with superuser;
+   - bozo=# \q (to quit)
+ * `exit` 
+### Concerning Python:
+ * `sudo apt-get install python-pip`
  * `unset PYTHONPATH && pip3 install virtualenv`
  * `pip install lxml` might be required
 
