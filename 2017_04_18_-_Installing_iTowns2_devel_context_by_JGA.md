@@ -86,7 +86,7 @@ Attendees: JGA, EBO
  * `psql bozo` and `bozo=# select count(*) from lyon;`
 
 ## Install the http server
- * The http server is based on [flask|http://flask.pocoo.org/]. Note: the http server could also be configured to be Apache server.
+ * _Note :_ The http server is based on [flask|http://flask.pocoo.org/]. Note: the http server could also be configured to be Apache server.
  * We follow the install lines of [Oslandia's 3D tiles|https://github.com/Oslandia/building-server/tree/3d-tiles]
  * `git clone https://github.com/Oslandia/building-server.git`
  * `git checkout 3d-tiles` (the "correct" branch is not the master) 
