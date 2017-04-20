@@ -14,6 +14,7 @@ Attendees: JGA, EBO
    - bozo=# create table lyon(gid serial primary key, geom GEOMETRY('MULTIPOLYGONZ', 3946));
    - bozo=# create user myuser with password 'password';
    - bozo=# alter user myuser with superuser;
+   - bozo=# \q`  (or use CTRL d equivalently)
 ### Concerning Python:
  * `unset PYTHONPATH && pip3 install virtualenv`
  * `pip install lxml` might be required
@@ -21,14 +22,14 @@ Attendees: JGA, EBO
 ## Upload data
  * The data file given by JGA `LYON_6EME_BATI_2012_SplitBuildings.gml originally comes from Grand Lyon OpenData (with some Frédéric Pédrinis "enhancements")
  * `git clone https://github.com/Oslandia/citygml2pgsql` 
- * Follow the install notes
- * `citygml2pgsql.py "LYON_6EME_BATI_2012_SplitBuildings.gml" 2 3946 geom lyon |  psql bozo`
+ * Follow the [install notes](https://github.com/Oslandia/citygml2pgsql#usage) (within the Usage section)
+    ````citygml2pgsql.py "LYON_6EME_BATI_2012_SplitBuildings.gml" 2 3946 geom lyon |  psql bozo````
  * Assert there is some content in the DB
- * `psql bozo` and `bozo=# select count(*) from lyon;`
+    `psql bozo` and `bozo=# select count(*) from lyon;`
 
 ## Install the http server
  * The http server is based on [flask](http://flask.pocoo.org/). Note: the http server could also be configured to be Apache server.
- * We follow the install lines of [Oslandia's 3D tiles|https://github.com/Oslandia/building-server/tree/3d-tiles]
+ * We follow the install lines of [Oslandia's 3D tiles](https://github.com/Oslandia/building-server/tree/3d-tiles]
  * `git clone https://github.com/Oslandia/building-server.git`
  * `git checkout 3d-tiles` (the "correct" branch is not the master) 
  * `cd building-server/`
