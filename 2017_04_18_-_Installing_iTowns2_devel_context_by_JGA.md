@@ -21,7 +21,7 @@ Attendees: JGA, EBO
     ```` 
     psql bozo
     - bozo=# create extension postgis;
-    - bozo=# create table lyon(gid serial primary key, geom GEOMETRY('MULTIPOLYGONZ', 3946));
+    - bozo=# create table lyon(gid serial primary key, geom GEOMETRY('POLYHEDRALSURFACEZ', 3946));
     - bozo=# create user myuser with password 'password';
     - bozo=# alter user myuser with superuser;
     - bozo=# \q`  (or use CTRL d equivalently)
@@ -85,7 +85,7 @@ Attendees: JGA, EBO
  * createdb bozo
  * psql bozo
    - bozo=# create extension postgis;
-   - bozo=# create table lyon(gid serial primary key, geom GEOMETRY('MULTIPOLYGONZ', 3946));
+   - bozo=# create table lyon(gid serial primary key, geom GEOMETRY('POLYHEDRALSURFACEZ', 3946));
    - bozo=# create user myuser with password 'password';
    - bozo=# alter user myuser with superuser;
    - bozo=# \q (to quit)
@@ -98,8 +98,8 @@ Attendees: JGA, EBO
 ## Upload data
  * The data file given by JGA `LYON_6EME_BATI_2012_SplitBuildings.gml originally comes from Grand Lyon OpenData (with some Frédéric Pédrinis "enhancements")
  * `git clone https://github.com/Oslandia/citygml2pgsql` 
- * Follow the [install notes](https://github.com/Oslandia/citygml2pgsql#usage) (within the Usage section)
-   `citygml2pgsql.py "LYON_6EME_BATI_2012_SplitBuildings.gml" 2 3946 geom lyon |  psql bozo`
+ * `./citygml2pgsql.py -l LYON_6EME_BATI_2012_SplitBuildings.gml`
+ * `python ./citygml2pgsql.py "LYON_6EME_BATI_2012_SplitBuildings.gml" 2 3946 geom lyon |  psql bozo`
  * Assert there is some content in the DB
     `psql bozo` and `bozo=# select count(*) from lyon;`
 
