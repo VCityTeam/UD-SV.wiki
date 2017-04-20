@@ -1,9 +1,11 @@
 Attendees: JGA, EBO
 
 # Open questions:
+ * For those who want the fish: document where to find the resulting data file LYON_6EME_BATI_2012_SplitBuildings.gml ?
+ * For those who want to learn how to used a fishing rod: where is the documentation of the process producing the "enhanced" CityGML data files "LYON_6EME_BATI_2012_SplitBuildings.gml" (that is uploaded to the data base) ?
+
  * Where do the terrain tiles come from ? (this is to be opposed to the buildings that come from the data base)
  * 3DTiles is a exchange format made by the Cesium team. How does this fit with iTowns that is a competitor of Cesium ?
- * Where is the documentation of the process producing the "enhanced" CityGML data files "LYON_6EME_BATI_2012_SplitBuildings.gml" (that is uploaded to the data base) ?
  * Same question for UDV data !
   
 # Install notes for OSX users
