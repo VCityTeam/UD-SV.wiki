@@ -17,12 +17,15 @@ Attendees: JGA, EBO
  * `initdb /usr/local/var/postgres -E utf8`
  * `postgres -D /usr/local/var/postgres` (for launching a server)
  * createdb bozo
- * psql bozo
-   - bozo=# create extension postgis;
-   - bozo=# create table lyon(gid serial primary key, geom GEOMETRY('MULTIPOLYGONZ', 3946));
-   - bozo=# create user myuser with password 'password';
-   - bozo=# alter user myuser with superuser;
-   - bozo=# \q`  (or use CTRL d equivalently)
+ * 
+    ```` 
+    psql bozo
+    - bozo=# create extension postgis;
+    - bozo=# create table lyon(gid serial primary key, geom GEOMETRY('MULTIPOLYGONZ', 3946));
+    - bozo=# create user myuser with password 'password';
+    - bozo=# alter user myuser with superuser;
+    - bozo=# \q`  (or use CTRL d equivalently)
+    ````
 ### Concerning Python:
  * `unset PYTHONPATH && pip3 install virtualenv`
  * `pip install lxml` might be required
