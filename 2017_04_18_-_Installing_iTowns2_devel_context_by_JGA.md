@@ -60,16 +60,18 @@ Attendees: JGA, EBO
  * Assert the [REST API|https://en.wikipedia.org/wiki/Representational_state_transfer] is effective by opening `http://localhost:8080`
 
 ### Prepare the data for a quad-tree display (JGA specific)
- * `python building-server-processdb.py conf/building.yml lyon`
- * Notes:
-   - http gateway code is in
-     [App.py|https://github.com/Oslandia/building-server/blob/3d-tiles/building_server/app.py]
-   - Conversion SQL to client content is defined in [database.py|https://github.com/Oslandia/building-server/blob/3d-tiles/building_server/database.py]
+The command
+   `python building-server-processdb.py conf/building.yml lyon`
+will compute the bounding boxes out of the content of the pointed table within the concerned database and push the resulting hierarchy of bounding box data to a corresponding new table (named with a trailing `_bbox`) within that database.
 
-### Launch the server side (http server)
+### Launch the server side (REST server)
  * Edit bulding.uwsgi.yml (refer to result)
    - Shell: `uwsgi --yml conf/building.uwsgi.yml --http-socket :9090`
    - Assert that resulting REST server is operational by opening e.g. `http://localhost:9090/#!/default/get_api_get_geometry`
+ * Developer notes:
+   - http gateway code is in
+     [App.py](https://github.com/Oslandia/building-server/blob/3d-tiles/building_server/app.py)
+   - Conversion SQL to client content is defined in [database.py](https://github.com/Oslandia/building-server/blob/3d-tiles/building_server/database.py)
  * Assert all is well by opening `http://localhost:8080/examples/planar.html`
 
 
