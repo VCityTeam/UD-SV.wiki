@@ -1,5 +1,7 @@
 Attendees: JGA, EBO
 
+# Open questions:
+ * Why separate the tiled data located 
 # For OSX users
 
 ## Install the Data Base
@@ -59,6 +61,7 @@ Attendees: JGA, EBO
 ### Launch the server side (http server)
  * Edit bulding.uwsgi.yml (refer to result)
    - Shell: `uwsgi --yml conf/building.uwsgi.yml --http-socket :9090`
+   - Assert that resulting REST server is operational by opening e.g. `http://localhost:9090/#!/default/get_api_get_geometry`
  * Assert all is well by opening `http://localhost:8080/examples/planar.html`
 
 
