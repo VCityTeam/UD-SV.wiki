@@ -85,6 +85,7 @@ will compute the bounding boxes out of the content of the pointed table within t
      . venv/bin/activate
      pip install --upgrade setuptools
      pip install -e .
+     pip install uwsgi
    ````
 
 ### Launch the [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) server 
