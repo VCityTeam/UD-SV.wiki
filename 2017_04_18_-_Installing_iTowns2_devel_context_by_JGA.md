@@ -87,7 +87,7 @@ Attendees: JGA, EBO
     `psql bozo` and `bozo=# select count(*) from lyon;`
 
 ## Install the http server
- * We follow the install lines of [Oslandia's 3D tiles|https://github.com/Oslandia/building-server/tree/3d-tiles]
+ * We follow the install lines of [Oslandia's 3D tiles](https://github.com/Oslandia/building-server/tree/3d-tiles)
  * `git clone https://github.com/Oslandia/building-server.git`
  * `git checkout 3d-tiles` (the "correct" branch is not the master) 
  * `cd building-server/`
