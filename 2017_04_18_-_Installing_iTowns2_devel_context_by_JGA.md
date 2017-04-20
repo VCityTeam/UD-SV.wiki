@@ -1,6 +1,9 @@
 Attendees: JGA, EBO
 
 # Open questions:
+ * What does what between uSWGI and flask ? What component servers the REST part ? (8080 vs 9090 ports)
+ * Why do building_server_processdb.py and citygml2PSQL.py access the DB at a different layer (OS vs protocol) ?
+ * Why use conf/bulding.yml that seem to be flask related for the building_server_processdb.py based bounding box computations ?
  * For those who want the fish: document where to find the resulting data file LYON_6EME_BATI_2012_SplitBuildings.gml ?
  * For those who want to learn how to used a fishing rod: where is the documentation of the process producing the "enhanced" CityGML data files "LYON_6EME_BATI_2012_SplitBuildings.gml" (that is uploaded to the data base) ?
 
