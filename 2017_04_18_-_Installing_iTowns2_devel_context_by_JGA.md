@@ -1,23 +1,42 @@
 Attendees: JGA, EBO
 
+# TODO LIST
+ * EBO?: Document (ask FPE) where to find the resulting data file LYON_6EME_BATI_2012_SplitBuildings.gml ?
+ * EBO: understand the relationship between uSWGI and flask ?
+
 # Open questions:
- * What does what between uSWGI and flask ? What component servers the REST part ? (8080 vs 9090 ports)
+
  * Why do building_server_processdb.py and citygml2PSQL.py access the DB at a different layer (OS vs protocol) ?
+   - On par d'un fichier XML pour citygml2PSQL.py et donc on le fait offline. S'inspire de shape to PSQL...
+
  * Why use conf/bulding.yml that seem to be flask related for the building_server_processdb.py based bounding box computations ?
- * For those who want the fish: document where to find the resulting data file LYON_6EME_BATI_2012_SplitBuildings.gml ?
+    - resultat historique mais pas necessaire
+
+
  * For those who want to learn how to used a fishing rod: where is the documentation of the process producing the "enhanced" CityGML data files "LYON_6EME_BATI_2012_SplitBuildings.gml" (that is uploaded to the data base) ?
+   - Ask FPE for the script that does the splitting. Mais l'open data de lyon va le faire !
 
  * Where do the terrain tiles come from ? (this is to be opposed to the buildings that come from the data base)
- * 3DTiles is a exchange format made by the Cesium team. How does this fit with iTowns that is a competitor of Cesium ?
+   - il viennent du grand lyon
+
+ * 3DTiles is a exchange format made by the Cesium team (i.e. AGI). How does this fit with iTowns that is a competitor of Cesium ?
+   
  * Same question for UDV data !
+   - demander a FPE
   
+clone de itowns
+npm install
+npm run build
+ou npm start et aller voir le localhost 8080
+
+
 # Install notes for OSX users
 
 ### Install pre-requisite tools
  * The data base packages 
    - `brew install postgis` (that will pull postGRE)
  * Python tools
-   - `brew install python3` (note: python2.7 is also required)
+   - `brew install python3` (**Important notice**: in the following some scripts do work with python2.7 but some other scripts require python3...)
    - `unset PYTHONPATH && pip3 install virtualenv`
    - `pip install lxml` might be required
 
@@ -35,9 +54,8 @@ Attendees: JGA, EBO
     - bozo=# \q`  (or use CTRL d equivalently)
     ````
 
-
-### Upload data to data base
- * The data file given by JGA `LYON_6EME_BATI_2012_SplitBuildings.gml originally comes from Grand Lyon OpenData (with some Frédéric Pédrinis "enhancements")
+### Upload CityGML data to data base
+ * The original source for the CityGML based description of the building geometries is the Grand Lyon open data. For the time being (Q1 2017) this data doesn't separate the geometries of buildings. This is why FPE did a building split treatment (based on VCity) resulting in the `LYON_6EME_BATI_2012_SplitBuildings.gml` file (manually handled over by JGA).
  * `git clone https://github.com/Oslandia/citygml2pgsql` 
  * `./citygml2pgsql.py -l LYON_6EME_BATI_2012_SplitBuildings.gml`
  * `python ./citygml2pgsql.py "LYON_6EME_BATI_2012_SplitBuildings.gml" 2 3946 geom lyon |  psql bozo`
@@ -69,7 +87,7 @@ will compute the bounding boxes out of the content of the pointed table within t
      pip install -e .
    ````
 
-### Launch the server side ([REST API](https://en.wikipedia.org/wiki/Representational_state_transfer) server)
+### Launch the [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) server 
  * Edit bulding.uwsgi.yml (refer to result)
    - Shell: `uwsgi --yml conf/building.uwsgi.yml --http-socket :9090`
    - Assert that resulting REST server is operational by opening e.g. `http://localhost:9090/#!/default/get_api_get_geometry`
@@ -77,6 +95,9 @@ will compute the bounding boxes out of the content of the pointed table within t
    - http gateway code is in
      [App.py](https://github.com/Oslandia/building-server/blob/3d-tiles/building_server/app.py)
    - Conversion SQL to client content is defined in [database.py](https://github.com/Oslandia/building-server/blob/3d-tiles/building_server/database.py)
+
+### Launch the iTowns server
+
  * Assert all is well by opening `http://localhost:8080/examples/planar.html`
 
 
