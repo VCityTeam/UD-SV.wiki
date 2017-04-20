@@ -31,8 +31,8 @@ Attendees: JGA, EBO
  * The http server is based on [flask](http://flask.pocoo.org/). Note: the http server could also be configured to be Apache server.
  * We follow the install lines of [Oslandia's 3D tiles](https://github.com/Oslandia/building-server/tree/3d-tiles)
  * `git clone https://github.com/Oslandia/building-server.git`
- * `git checkout 3d-tiles` (the "correct" branch is not the master) 
  * `cd building-server/`
+ * `git checkout 3d-tiles` (the "correct" branch is not the master) 
  * `virtualenv -p /usr/local/Cellar/python3/3.6.1/bin/python3 venv`
  * `. venv/bin/activate`
  * `pip install --upgrade setuptools`
@@ -91,7 +91,6 @@ Attendees: JGA, EBO
  * `git clone https://github.com/Oslandia/building-server.git`
  * `cd building-server`
  * `git checkout 3d-tiles` (the "correct" branch is not the master) 
- * `cd building-server/`
  * `virtualenv -p /usr/local/Cellar/python3/3.6.1/bin/python3 venv`
  * `. venv/bin/activate`
  * `pip install --upgrade setuptools`
