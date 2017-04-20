@@ -35,10 +35,13 @@ Attendees: JGA, EBO
  * `git clone https://github.com/Oslandia/building-server.git`
  * `cd building-server/`
  * `git checkout 3d-tiles` (the "correct" branch is not the master) 
- * `[virtualenv](http://python-guide-pt-br.readthedocs.io/en/latest/dev/virtualenvs/) -p /usr/local/Cellar/python3/3.6.1/bin/python3 venv`
- * `. venv/bin/activate`
- * `pip install --upgrade setuptools`
- * `pip install -e .`
+ * Deploy a Python [virtual environment](http://python-guide-pt-br.readthedocs.io/en/latest/dev/virtualenvs/):
+   ````
+     virtualenv -p /usr/local/Cellar/python3/3.6.1/bin/python3 venv
+     . venv/bin/activate
+     pip install --upgrade setuptools
+     pip install -e .
+   ````
 
 ### Configure the flask server
  * Extract the domain size from db with `bozo=# select ST_extent(geom) from lyon;`
