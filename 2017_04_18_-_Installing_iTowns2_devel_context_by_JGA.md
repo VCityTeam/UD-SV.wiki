@@ -4,8 +4,7 @@ Attendees: JGA, EBO
  * EBO?: Document (ask FPE) where to find the resulting data file LYON_6EME_BATI_2012_SplitBuildings.gml ?
  * EBO: understand the relationship between uSWGI and flask ?
 
-# Open questions:
-
+# Architecture notes:
  * Why do building_server_processdb.py and citygml2PSQL.py access the DB at a different layer (OS vs protocol) ?
    - On par d'un fichier XML pour citygml2PSQL.py et donc on le fait offline. S'inspire de shape to PSQL...
 
