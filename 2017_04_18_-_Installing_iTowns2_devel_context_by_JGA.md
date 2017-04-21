@@ -1,24 +1,18 @@
 Attendees: JGA, EBO
 
 # TODO LIST
- * EBO?: Document (ask FPE) where to find the resulting data file LYON_6EME_BATI_2012_SplitBuildings.gml ?
+ * EBO: ask LIRIS IT folks for a hosting site for the `LYON_6EME_BATI_2012_SplitBuildings.gml` data file (134Mo)
+ * EBO: ask FPE whether "enhanced" CityGML data files `LYON_6EME_BATI_2012_SplitBuildings.gml` (that is uploaded to the data base) is available online ? Since this file is a post-treatment of Grand Lyon open data information ask FPE for the script that separates the buildings in order to produce `LYON_6EME_BATI_2012_SplitBuildings.gml`. Ask as well for the associated usage documentation (the full pipeline starting from [Data Grand Lyon](https://data.grandlyon.com/) download...
  * EBO: understand the relationship between uSWGI and flask ?
 
 # Architecture notes:
 ![Sketchy iTowns usage/developing  context](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Needs/Architecture/Diagrams/OslandiaiTown2Context.png)
+
+Notes:
+ * [uWSGI](https://uwsgi-docs.readthedocs.io/en/latest/) is a [Web Server Gateway Interface (WSGI)](https://en.wikipedia.org/wiki/Web_Server_Gateway_Interface) compatible applications and frameworks (used among the Python community). [uWSGI can be deployed](https://uwsgi-docs.readthedocs.io/en/latest/WebServers.html) with its own integrated http server. [Flask](http://flask.pocoo.org/) is a [web micro-framework](https://en.wikipedia.org/wiki/Flask_(web_framework)) that uses [uWSGI as web deployment option](http://flask.pocoo.org/docs/0.12/deploying/uwsgi/).
  * The `citygml2PSQL.py` and `building_server_processdb.py` both update a database. Yet note that the usage of `citygml2PSQL.py` is at the command line level (its input is a file and it uses a [shell based pipe](https://en.wikipedia.org/wiki/Pipeline_(Unix) mechanism) and is hence offline) whereas `building_server_processdb.py` is at the SQL protocol level (hence online or networked). 
-
-
- * For those who want to learn how to used a fishing rod: where is the documentation of the process producing the "enhanced" CityGML data files "LYON_6EME_BATI_2012_SplitBuildings.gml" (that is uploaded to the data base) ?
-   - Ask FPE for the script that does the splitting. Mais l'open data de lyon va le faire !
-
- * Where do the terrain tiles come from ? (this is to be opposed to the buildings that come from the data base)
-   - il viennent du grand lyon
-
- * 3DTiles is a exchange format made by the Cesium team (i.e. AGI). How does this fit with iTowns that is a competitor of Cesium ?
-   
- * Same question for UDV data !
-   - demander a FPE
+ * The [DTM](https://en.wikipedia.org/wiki/Digital_elevation_model) terrain data is downloaded on the fly by iTowns (in the case of Lyon directly from [Grand Lyon WMS server](https://download.data.grandlyon.com/wms/grandlyon?SERVICE=WMS&REQUEST=GetMap&LAYERS=MNT2012_Altitude_10m_CC46&VERSION=1.3.0&STYLES=&FORMAT=image/jpeg&TRANSPARENT=false&BBOX=1840285.7887575002,5172130.550769992,1841520.2114662502,5173177.596804991&CRS=EPSG:3946&WIDTH=256&HEIGHT=256).
+ * The deployed REST server uses [3DTiles](https://github.com/AnalyticalGraphicsInc/3d-tiles) (made by the [Cesium consortium](http://cesiumjs.org/about.html) i.e. mainly an [AGI ( Analytical Graphics, Inc.)](http://www.agi.com/home) emanation.
   
 # Install notes for OSX users
 
