@@ -5,11 +5,8 @@ Attendees: JGA, EBO
  * EBO: understand the relationship between uSWGI and flask ?
 
 # Architecture notes:
- * Why do building_server_processdb.py and citygml2PSQL.py access the DB at a different layer (OS vs protocol) ?
-   - On par d'un fichier XML pour citygml2PSQL.py et donc on le fait offline. S'inspire de shape to PSQL...
-
- * Why use conf/bulding.yml that seem to be flask related for the building_server_processdb.py based bounding box computations ?
-    - resultat historique mais pas necessaire
+![Sketchy iTowns usage/developing  context](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Needs/Architecture/Diagrams/OslandiaiTown2Context.png)
+ * The `citygml2PSQL.py` and `building_server_processdb.py` both update a database. Yet note that the usage of `citygml2PSQL.py` is at the command line level (its input is a file and it uses a [shell based pipe](https://en.wikipedia.org/wiki/Pipeline_(Unix) mechanism) and is hence offline) whereas `building_server_processdb.py` is at the SQL protocol level (hence online or networked). 
 
 
  * For those who want to learn how to used a fishing rod: where is the documentation of the process producing the "enhanced" CityGML data files "LYON_6EME_BATI_2012_SplitBuildings.gml" (that is uploaded to the data base) ?
@@ -65,6 +62,7 @@ It seems to use the same configuration file as flask (see below).
  * The command
    `python building-server-processdb.py conf/building.yml lyon`
 will compute the bounding boxes out of the content of the pointed table within the concerned database and push the resulting hierarchy of bounding box data to a corresponding new table (named with a trailing `_bbox`) within that database.
+ * Note: the `conf/bulding.yml` configuration file mentions flask entries (and is also used to configure flask). Yet the `building-server-processdb.py` script only uses this file to retrieve the database access information and doesn't make any usage of flask. This lack of separation of concerns for the configuration files is an historical side effect...
 
 ## Install the http server
  * The http server is based on [flask](http://flask.pocoo.org/). Note: the http server could also be configured to be Apache server.
