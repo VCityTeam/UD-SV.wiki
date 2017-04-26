@@ -92,6 +92,12 @@ Now either open `itowns2/index.html` file with your browser or alternatively run
 
 # For Ubuntu users
 
+FIXME VJA : Consider JGA remark : 
+Il n'est pas obligatoire que la modif soit faite pour qu'on puisse installer le serveur de bâtiment. C'est juste qu'il faut faire une opération en plus.
+Après avoir installer bnuilding-server (branche 3d-tiles), il faut installer la branche b3dm de py3dtiles.
+-> clone le git + checkout branche b3dm
+-> à partir du dossier building-server "pip install /chemin/vers/py3dtiles --upgrade"
+
 ### Install pre-requisite tools
  * The data base packages 
    - `sudo apt-get install postgis` (that will pull postGRE)
@@ -124,7 +130,7 @@ Now either open `itowns2/index.html` file with your browser or alternatively run
 
     `psql bozo` and `bozo=# select count(*) from lyon;`
 
-### Add bounding box data to database (JGA specific) FIXME : you might need to be in venv to do this (i.e. you might need to do the install http server part before this one)
+### Add bounding box data to database (JGA specific) FIXME VJA: you might need to be in venv to do this (i.e. you might need to do the install http server part before this one)
 JGA specific quad-tree based display uses a hierarchy of bounding boxes. 
 It seems to use the same configuration file as flask (see below).
  * Extract the domain size from db with `bozo=# select ST_extent(geom) from lyon;`
