@@ -62,7 +62,21 @@ Then extract the domain size from the DB with
 ```
   bozo=# select ST_extent(geom) from lyon;
 ````
-and edit configuration file `building-server.git/conf/building.yml` in order to inform the entry labeled `FIXME` with the result of that command.
+which should yield a result of the form
+````
+  BOX(1843184.223319 5175387.163907,1845435.993083 5177744.541117)
+````
+Edit configuration file `building-server.git/conf/building.yml` in order to inform the extent entry labeled with the result of the above command. The `cities:` section of the `building.yml` configuration file should then be of the form
+````
+cities:
+  lyon:
+    tablename: lyon
+    extent: [[1843184.223319, 5175387.163907],[1845435.993083, 5177744.541117]]
+    maxtilesize: 2000
+    srs: "EPSG:3946"
+    attributes: []
+    featurespertile: 20
+````
 
 Then launch
 ````
