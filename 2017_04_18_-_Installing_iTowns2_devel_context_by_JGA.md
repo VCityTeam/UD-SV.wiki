@@ -145,7 +145,9 @@ git clone https://github.com/iTowns/itowns2.git
 cd itowns2
 npm install
 ````
-Now either open `itowns2/index.html` file with your browser or alternatively run `npm start` and open `http://localhost:8080/examples/planar.html` with your browser.
+Now either open `itowns2/index.html` file with your browser or alternatively run `npm start`.
+
+Assert all is well by opening `http://localhost:8080/examples/planar.html` with your browser.
 
 # For Ubuntu users
 
