@@ -109,7 +109,7 @@ which will compute the bounding boxes out of the content of the pointed table wi
  * The http server is based on [flask](http://flask.pocoo.org/). Note: the http server could also be configured to be Apache server.
  * We follow the install lines of [Oslandia's 3D tiles](https://github.com/Oslandia/building-server/tree/3d-tiles)
  * `cd building-server.git/`
- * `git checkout 3d-tiles` (the "correct" branch is not the master) 
+ * ** FIXME**: we probably don't need this anymore `git checkout 3d-tiles` (the "correct" branch is not the master) 
 
 ### Launch the [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) server 
  * Edit bulding.uwsgi.yml (refer to result)
