@@ -25,7 +25,7 @@ Notes:
 
 ### Initialize and prepare the Data Base
  * `initdb /usr/local/var/postgres -E utf8`
- * `postgres -D /usr/local/var/postgres` (for launching a server)
+ * `postgres -D /usr/local/var/postgres &` (for launching a server)
  * createdb bozo
  * 
     ```` 
