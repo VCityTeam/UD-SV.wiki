@@ -38,12 +38,12 @@ Notes:
     ````
 
 ### Upload CityGML data to data base
- * The original source for the CityGML based description of the building geometries is the Grand Lyon open data. For the time being (Q1 2017) this data doesn't separate the geometries of buildings. This is why FPE did a building split treatment (based on VCity) resulting in the `LYON_6EME_BATI_2012_SplitBuildings.gml` file (manually handled over by JGA). 
+ * The original source for the CityGML based description of the building geometries is the Grand Lyon open data. For the time being (Q1 2017) this data doesn't separate the geometries of buildings. This is why FPE did a building split treatment (based on VCity) resulting in the `LYON_6EME_BATI_2012_SplitBuildings.gml` file (manually handled over by JGA). In the following we'll assume this file is located in the HOME (shortened as `~`) directory. 
     ````
       git clone https://github.com/Oslandia/citygml2pgsql
       mv citygml2pgsql citygml2pgsql.git && cd citygml2pgsql.git
-      ./citygml2pgsql.py -l LYON_6EME_BATI_2012_SplitBuildings.gml
-      python ./citygml2pgsql.py "LYON_6EME_BATI_2012_SplitBuildings.gml" 2 3946 geom lyon |  psql bozo
+      ./citygml2pgsql.py -l ~/LYON_6EME_BATI_2012_SplitBuildings.gml
+      python ./citygml2pgsql.py ~/LYON_6EME_BATI_2012_SplitBuildings.gml 2 3946 geom lyon |  psql bozo
     ````
  * Assert there is some content in the DB
 
