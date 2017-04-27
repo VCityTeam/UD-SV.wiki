@@ -99,7 +99,7 @@ cities:
 
 Then launch
 ````
-  python building-server-processdb.py conf/building.yml lyon
+  (venv): python building-server-processdb.py conf/building.yml lyon
 ````
 which will compute the bounding boxes out of the content of the pointed table within the concerned database and push the resulting hierarchy of bounding box data to a corresponding new table (named with a trailing `_bbox`) within that database.
 
@@ -113,7 +113,7 @@ which will compute the bounding boxes out of the content of the pointed table wi
 
 ### Launch the [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) server 
  * Edit bulding.uwsgi.yml (refer to result)
-   - Shell: `uwsgi --yml conf/building.uwsgi.yml --http-socket :9090`
+   - `(venv): uwsgi --yml conf/building.uwsgi.yml --http-socket :9090`
    - Assert that resulting REST server is operational by opening e.g. `http://localhost:9090/#!/default/get_api_get_geometry`
  * Developer notes:
    - http gateway code is in
