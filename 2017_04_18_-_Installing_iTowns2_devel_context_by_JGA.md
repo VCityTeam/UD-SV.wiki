@@ -56,20 +56,21 @@ Building that bounding box hierarchy is achieved by using an utility code (`buil
 First grab the bounding boxes hierarchy building code:
 ````
   git clone https://github.com/Oslandia/building-server.git
-  mv building-server building-server.git && cd building-server.git
+  mv building-server building-server.git
 ````
 Then extract the domain size from the DB with 
 ```
   bozo=# select ST_extent(geom) from lyon;
 ````
-Edit configuration file `Bozo/building-server/conf/building.yml`:
-   - ...
-The command
+and edit configuration file `building-server.git/conf/building.yml` in order to inform the entry labeled `FIXME` with the result of that command.
+
+Then launch
 ````
   python building-server-processdb.py conf/building.yml lyon
 ````
-will compute the bounding boxes out of the content of the pointed table within the concerned database and push the resulting hierarchy of bounding box data to a corresponding new table (named with a trailing `_bbox`) within that database.
- * Note: the `conf/bulding.yml` configuration file mentions flask entries (and is also used to configure flask). Yet the `building-server-processdb.py` script only uses this file to retrieve the database access information and doesn't make any usage of flask. This lack of separation of concerns for the configuration files is an historical side effect...
+which will compute the bounding boxes out of the content of the pointed table within the concerned database and push the resulting hierarchy of bounding box data to a corresponding new table (named with a trailing `_bbox`) within that database.
+
+**Technical note**: the `conf/bulding.yml` configuration file mentions flask entries (and is also used to configure flask). Yet the `building-server-processdb.py` script only uses this file to retrieve the database access information and doesn't make any usage of flask. This lack of separation of concerns for the configuration files is an historical side effect...
 
 ## Install the http server
  * The http server is based on [flask](http://flask.pocoo.org/). Note: the http server could also be configured to be Apache server.
