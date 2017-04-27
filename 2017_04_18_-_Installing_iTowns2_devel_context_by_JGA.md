@@ -21,7 +21,6 @@ Notes:
  * Python tools
    - `brew install python3` (**Important notice**: in the following some scripts do work with python2.7 but some other scripts require python3...)
    - `unset PYTHONPATH && pip3 install virtualenv`
-   - `pip install lxml` might be required
 
 ### Data base: initialization and preparation
  * `initdb /usr/local/var/postgres -E utf8`
@@ -49,6 +48,18 @@ Notes:
 
     `psql bozo` and `bozo=# select count(*) from lyon;`
 
+### Switch to python3 (and install required dependencies)
+Deploy a Python3 [virtual environment](http://python-guide-pt-br.readthedocs.io/en/latest/dev/virtualenvs/) with all the bells and whistles:
+   ````
+     unset PYTHONPATH 
+     virtualenv venv      # Make sure this was installed with pip3
+     . venv/bin/activate
+     pip install --upgrade setuptools
+     pip install -e .
+     pip install uwsgi
+     pip install lxml     # Note sure this is truly required but it can't hurt
+   ````
+
 ### Data base: add bounding box data to database (JGA specific)
 JGA specific quad-tree based display uses a hierarchy of bounding boxes. 
 Building that bounding box hierarchy is achieved by using an utility code (`building-server-processdb.py`) that comes bundled with the http server deployment code. Also notice although `building-server-processdb.py` make usage of Flask (see below) it nevertheless shares its configuration file with some Flak related concerns (see below for more).
@@ -66,8 +77,16 @@ which should yield a result of the form
 ````
   BOX(1843184.223319 5175387.163907,1845435.993083 5177744.541117)
 ````
-Edit configuration file `building-server.git/conf/building.yml` in order to inform the extent entry labeled with the result of the above command (remove `lyon_lod1:`, lyon_lod2:` and `test:` sections). The `cities:` section of the `building.yml` configuration file should then be of the form
+Edit configuration file `building-server.git/conf/building.yml` in order to inform the extent entry labeled with the result of the above command (remove `lyon_lod1:`, lyon_lod2:` and `test:` sections). The `cities:` section of the `building.yml` configuration file should then be of the form (note that the DB access was also modified):
 ````
+flask:
+  DEBUG: True
+  LOG_LEVEL: debug
+  PG_HOST: localhost
+  PG_NAME: bozo
+  PG_PORT: 5432
+  PG_USER: myuser
+  PG_PASSWORD: password
 cities:
   lyon:
     tablename: lyon
@@ -91,14 +110,6 @@ which will compute the bounding boxes out of the content of the pointed table wi
  * We follow the install lines of [Oslandia's 3D tiles](https://github.com/Oslandia/building-server/tree/3d-tiles)
  * `cd building-server.git/`
  * `git checkout 3d-tiles` (the "correct" branch is not the master) 
- * Deploy a Python [virtual environment](http://python-guide-pt-br.readthedocs.io/en/latest/dev/virtualenvs/):
-   ````
-     virtualenv -p /usr/local/Cellar/python3/3.6.1/bin/python3 venv
-     . venv/bin/activate
-     pip install --upgrade setuptools
-     pip install -e .
-     pip install uwsgi
-   ````
 
 ### Launch the [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) server 
  * Edit bulding.uwsgi.yml (refer to result)
