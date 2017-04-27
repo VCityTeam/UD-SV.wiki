@@ -112,7 +112,24 @@ which will compute the bounding boxes out of the content of the pointed table wi
  * ** FIXME**: we probably don't need this anymore `git checkout 3d-tiles` (the "correct" branch is not the master) 
 
 ### Launch the [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) server 
- * Edit bulding.uwsgi.yml (refer to result)
+ * Edit bulding.uwsgi.yml to obtain a configuration like
+   ````
+    uwsgi:
+        virtualenv: /Users/mylogin/tmp/building-server.git/venv      # <--- adapt this      
+        master: true
+        uid: oslandia
+        gid: oslandia
+        module: building_server.wsgi:app
+        processes: 1                                                 # <--- adapt that  
+        enable-threads: true
+        protocol: uwsgi
+        need-app: true
+        catch-exceptions: true
+        log-maxsize: 10000000
+        logto2: /Users/mylogin/tmp/building-server.git/building-server.log                # <--- change this
+        env: BUILDING_SETTINGS=/Users/mylogin/tmp/building-server.git/conf/building.yml   # <--- change this
+   ````
+  
    - `(venv): uwsgi --yml conf/building.uwsgi.yml --http-socket :9090`
    - Assert that resulting REST server is operational by opening e.g. `http://localhost:9090/#!/default/get_api_get_geometry`
  * Developer notes:
