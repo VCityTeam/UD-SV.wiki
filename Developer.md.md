@@ -11,8 +11,13 @@
  * Learn to use the libraries and frameworks you need to use
 
 ### Learning JavaScript
+ * [Javascript Tutorial](https://developer.mozilla.org/fr/docs/Web/JavaScript)
  * [EggHead](https://egghead.io/)
  * [JavaScript Allongé](https://leanpub.com/javascriptallongesix/read) a book
+
+### Learning basic Github
+ * [Github](https://liris.cnrs.fr/mepp/mepp-git-doc.html) 
+ * See other tutorial for more general explanations
 
 ### Learning AngularJS
  * [EggHead's Eggly introduction series](https://egghead.io/lessons/angularjs-building-an-angular-app-eggly-review)
