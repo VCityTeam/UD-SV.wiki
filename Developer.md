@@ -3,13 +3,13 @@
 ## Step by step guide
 
 1. **Pre-requisites** 
-   Checkout the [list of languages/tools pre-requisites](DeveloperPrerequisites.md) in order to develop wihin RICT.
+   Checkout the [[list of languages/tools pre-requisites|DeveloperPrerequisites]] in order to develop wihin RICT.
 1. **Access rights** 
    * Provide your github login in order to ask for a Github access (if you are reading this you probably already did :-)
 1. **Documentation** 
    * Look for the [Doc/Devel subdirectory](https://github.com/MEPP-team/RICT/tree/master/Doc/Devel)
 1. **Accessing the project sources** 
-     Read on the proposed[[Github's good practices|Coding-Github_Cycle]].
+     Read on the proposed [[Github's good practices|Coding-Github_Cycle]].
 1. **Installation**: build, test, run 
    * The [standard RICT/Install.md](https://github.com/MEPP-team/RICT/blob/master/Install.md) must be operational. If they are not fix them.
 1. **Contributing code**
