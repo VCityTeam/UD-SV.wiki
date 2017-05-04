@@ -17,7 +17,7 @@
 
 ### Learning basic Github
  * [Github](https://liris.cnrs.fr/mepp/mepp-git-doc.html) 
- * See other tutorial for more general explanations
+ * See other tutorials for more general explanations
 
 ### Learning AngularJS
  * [EggHead's Eggly introduction series](https://egghead.io/lessons/angularjs-building-an-angular-app-eggly-review)
