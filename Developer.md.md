@@ -1,4 +1,4 @@
- * Context [installation notes](https://github.com/MEPP-team/RICT/wiki/2017_04_18_-_Installing_iTowns2_devel_context_by_JGA)
+ * For context installation notes refer to [standard RICT/Install.md](https://github.com/MEPP-team/RICT/blob/master/Install.md)
  * [Starting guidelines for developers](https://github.com/MEPP-team/VCity/wiki/Coding-inception)
 
 
