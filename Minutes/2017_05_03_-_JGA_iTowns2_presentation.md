@@ -1,4 +1,4 @@
-General diagaam
+![General diagram](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Needs/Architecture/Pictures/2017_05_03_-_JGA_Achitecture_diagrama.png)
 
 Vocabulary:
  * Tile: a 3D bounding box (holding some information)
