@@ -1,9 +1,5 @@
 Attendees: JGA, EBO
 
-# TODO LIST
- * EBO (done 2017 04 21): ask LIRIS IT folks for a hosting site for the `LYON_6EME_BATI_2012_SplitBuildings.gml` data file (134Mo)
- * EBO: ask FPE whether "enhanced" CityGML data files `LYON_6EME_BATI_2012_SplitBuildings.gml` (that is uploaded to the data base) is available online ? Since this file is a post-treatment of Grand Lyon open data information ask FPE for the script that separates the buildings in order to produce `LYON_6EME_BATI_2012_SplitBuildings.gml`. Ask as well for the associated usage documentation (the full pipeline starting from [Data Grand Lyon](https://data.grandlyon.com/) download...
-
 # Architecture notes:
 ![Sketchy iTowns usage/developing  context](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Needs/Architecture/Diagrams/OslandiaiTown2Context.png)
 
