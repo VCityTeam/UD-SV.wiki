@@ -1,0 +1,25 @@
+## Itowns2 Architecture Presentation
+
+![General architecture diagram](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Needs/Itowns2/Schemes/2017_05_05_-_JGA_Itowns2_Achitecture_diagram.jpg)
+
+  * The provider is used to retrieve data (from external sources ? From the database only ?...) using protocols. In scene mode, it is possible to add protocols. Provider example in Itowns2 : [WMS provider](https://github.com/iTowns/itowns2/blob/master/src/Core/Commander/Providers/WMS_Provider.js). It seems that there is one provider per protocol.
+
+  * [APIGlobe.js](https://github.com/iTowns/itowns2/blob/master/src/Core/Commander/Interfaces/ApiInterface/ApiGlobe.js) : File containing API functions related to globe mode. Also contains example of layers creations.
+
+### Layers
+
+[Layer.js](https://github.com/iTowns/itowns2/blob/master/src/Scene/Layer.js)
+
+  * Geometry Layer : Contains the tiles of the globe (geometry + images)
+
+  * Layers linked to the scene have two "callback" functions named preupdate() (called at each step of the Itowns engine) and update() (called for each object of the layer; e.g. tiles of the geometry layer). Layers linked to other layers only have one "callback" function (update()). 
+
+## General Itowns2 informations
+
+  * Terrain model and orthoimages are directly downloaded from IGN server using a WMTS protocol.
+
+## Javascript notes
+
+ * It is better to use let and cons than var to declare variables : "let allows you to declare variables that are limited in scope to the block, statement, or expression on which it is used. This is unlike the var keyword, which defines a variable globally, or locally to an entire function regardless of block scope." [More...](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let) cons works the same as let but declares constants instead of variables. [More...](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const)
+
+  * [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) is used for asynchronous computations. Used for communication by the provider of Itowns2. For each promise, a function resolve() and reject() is defined. When a promise is "resolved" or "rejected", we can call functions using promise.then() and having has arguments the results of resolve() or reject(). 
