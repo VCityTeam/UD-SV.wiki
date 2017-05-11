@@ -1,4 +1,5 @@
 Topic meetings
+ * 2017 05 05: [[JGA's iTowns2 architecture & technical presentation|2017_05_05_-_JGA_Itowns2_archi_and_tech_presentation]]
  * 2017 05 03: [[JGA's iTowns2 presentation|2017_05_03_-_JGA_iTowns2_presentation]]
  * 2017 04 18: [[Creating an iTowns2 developing context|2017_04_18_-_Installing_iTowns2_devel_context_by_JGA]]
  * 2017 04 07: [[On spark (with anonymous consultant A) |2017_04_07_-_Using_Apache_Spark]]
