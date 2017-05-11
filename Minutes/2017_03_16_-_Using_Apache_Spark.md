@@ -1,11 +1,8 @@
-## Meeting description
- * Attendees: Emmanuel Coquery (ECO), Eric Boix (EBO)
- * Date: 2017 / 03 / 16
- * **Topic**: what about using [Apache Spark](https://en.wikipedia.org/wiki/Apache_Spark) as an abstraction layer for computational models ?
+# Informal meeting on possible usage of Apache Spark.
 
-## EBO does some illustration of the [needs](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Needs/EarlyNeeds.md) (lots of hand waving and wishful thinking)
+When given [needs](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Needs/EarlyNeeds.md) (lots of hand waving and wishful thinking at this stage), **what about using [Apache Spark](https://en.wikipedia.org/wiki/Apache_Spark) as an abstraction layer for computational models ?**
 
-Then (the) ECO answers :-)
+The following are informal notes of an informal brainstorm meeting.
 
 ## How to specify the information model
 
@@ -20,9 +17,10 @@ When designing a data model one should clearly separate those models and make su
 Even at the conceptual data model level, there can be many (conceptual) models for a given object each abstract model carrying in own design bias that might depend on the semantics the model designer wishes to stress (or is aware of) or domain simplifications the model designer might wish to make because e.g. of objectives of usage.
 In order to avoid such bias an abstract model design should start from a mathematical description (formalism considered as the most abstract).
 For example
- * when having to represent geographic coordinates one has the choice between polar or catesian representations and one should pay a crucial attention on how these notions are derived in the process of refining the data model.
- * assume you abstract a person has having a name and birthdate. If one needs to realize some searches on such data then one might chose between a binary search tree indexes with the names or with the birthdates...
-Attention de ne pas polluer son modele de donnees.
+ * when having to represent geographic coordinates one has the choice between polar or cartesian representations and one should pay a crucial attention on how these notions are derived in the process of refining the data model.
+ * assume you abstract a person has having a name and birth date. If one needs to realize some searches on such data then one might chose between a binary search tree indexes with the names or with the birthdates...
+
+The general warning is thus: beware not to pollute your information model...
 
 ### Why UML might not be the best choice to represent an abstract model
 When specifying a data model, the data community prefers to use Infoset (reference?) than UML because
@@ -81,3 +79,7 @@ trouvera pas dans la distribution choisie...
    - base version is free (open source)
    - Enterprise version work on servers (not open source)
  * Le Grand Lyon (allexandro) utilise Kafka avec des exctrateurs dans son ecosysteme Hadoop
+
+## Meeting references
+ * Attendees: ECO, EBO
+ * Date: 2017 / 03
