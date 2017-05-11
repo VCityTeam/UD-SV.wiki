@@ -8,7 +8,7 @@
 
 ### Layers
 
-[Layer.js](https://github.com/iTowns/itowns2/blob/master/src/Scene/Layer.js)
+In iTowns2 : [Layer.js](https://github.com/iTowns/itowns2/blob/master/src/Scene/Layer.js)
 
   * Geometry Layer : Contains the tiles of the globe (geometry + images)
 
