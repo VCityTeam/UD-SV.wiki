@@ -1,5 +1,9 @@
 Attendees: JGA, EBO
 
+The following are the initial minutes of the explanations given by JGA.
+
+A current [updated version of the install notes are located here](https://github.com/MEPP-team/RICT/blob/master/Install.md)
+
 # Architecture notes:
 ![Sketchy iTowns usage/developing  context](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Needs/Architecture/Diagrams/OslandiaiTown2Context.png)
 
