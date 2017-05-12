@@ -4,3 +4,6 @@ Topic meetings
  * 2017 04 18: [[Creating an iTowns2 developing context|2017_04_18_-_Installing_iTowns2_devel_context_by_JGA]]
  * 2017 04 07: [[A tiny bit more on Spark|2017_04_07_-_Using_Apache_Spark]]
  * 2017 03 16: [[what about Hadoop / Apache Spark usage ?|2017_03_16_-_Using_Apache_Spark]]
+
+Notes
+ * 2017 05 12: [[Installing iTowns over 3DCityDB|2017_05_12_-_iTowns_over_3DCityDB_install_notes]]
