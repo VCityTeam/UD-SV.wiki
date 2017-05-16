@@ -20,13 +20,17 @@ Tested on Ubuntu 14.04.3 (`lsb_release -a` yields `Ubuntu 14.04.3 LTS, Release 1
    ````
    If you get an error message of the form `psql: FATAL:  Peer authentication failed for user "citydb_user" `then
      1. Obtain the server IP number  e.g. with the `ifconfig` command (below this IP is referred as ``<server_IP_number>`)  
-     2. Edit the file `/etc/postgresql/X.Y/main/pg_hba.conf` (location may vary and edit as root or postgres user) and modify the local and host entries to read 
+     2. Edit the `/etc/postgresql/X.Y/main/pg_hba.conf` file (location may vary and edit as root or postgres user) and modify the local and host entries to read 
          ```` 
          local all all trust
          ...
          host all all <server_IP_number>/24 trust
+         ````
+     3. Edit the `/etc/postgresql/9.3/main/postgresql.conf` file and allow for IPV4 bindings (i.e. on which interfaces should PostgreSQL accept connections on)
+         ````
+         listen_addresses = '0.0.0.0' 
          ```` 
-     3. Restart the server with `(root)$ service progresql restart
+     4. Restart the server with `(root)$ service progresql restart
 
     Test with `psql -h <server_IP_number> -d citydb_v3 -U citydb_user` (you can obtain you IP number
 
