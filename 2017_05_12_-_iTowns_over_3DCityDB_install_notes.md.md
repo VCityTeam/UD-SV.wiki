@@ -41,8 +41,10 @@ Tested on Ubuntu 14.04.3 (`lsb_release -a` yields `Ubuntu 14.04.3 LTS, Release 1
        cd /tmp
        tar zxvf jre-8u131-linux-x64.tar.gz
        sudo mv jre1.8.0_131 /usr/lib/jvm/oracle_jre1.8.0_131
+       sudo update-alternatives --install /usr/bin/java java /usr/lib/jvm/oracle_jre1.8.0_131/bin/java 2000
        ````
-     
+     - Create a `/etc/profile.d/oraclejdk.sh` with ad-hoc content
+
  * Download 3DCityDB [here](http://www.3dcitydb.org/3dcitydb/downloads/) 
  
  * Install it: Run `java -jar 3DCityDB-Importer-Exporter-3.3.1-Setup.jar` and follow installer steps.
