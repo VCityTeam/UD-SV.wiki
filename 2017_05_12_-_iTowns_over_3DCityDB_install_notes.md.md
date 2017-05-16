@@ -1,10 +1,12 @@
 ## On debian
-Tested on Ubuntu 14.04.3 (`lsb_release -a` yields `Ubuntu 14.04.3 LTS, Release 14.04, Codename trusty` and `more /etc/debian_version` yields `jessie/sid`) 
+Tested on Ubuntu 14.04.3 (`lsb_release -a` yields `Ubuntu 14.04.3 LTS, Release 14.04, Codename trusty` and `more /etc/debian_version` yields `jessie/sid`)
+
+We follow the [install documentation of 3DCityDB](http://www.3dcitydb.org/3dcitydb/fileadmin/downloaddata/3DCityDB_Documentation_v3.3.pdf) for the PostGRESql case:  
  * Chapter 3.1.1 p. 93: **install PostgreSQL 9.1 or higher and PostGIS 2.0 or higher**
    ````
    (bash)$ sudo apt-get install postgresql-9.3-postgis-2.1
    ```   
- * Chapter 3.2.2 P. 100, Step 1: **create an empty PostgreSQL database**
+ * Chapter 3.3.2 P. 100, Step 1: **create an empty PostgreSQL database**
    We follow [debian PostgreSql tutorial](https://wiki.debian.org/PostgreSql) (with some help of [: 
    ````
    (root)$ sudo adduser citydb_user               # that is at OS level
