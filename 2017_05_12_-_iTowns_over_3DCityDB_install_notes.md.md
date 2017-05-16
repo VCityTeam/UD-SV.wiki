@@ -35,8 +35,28 @@ We follow the [install documentation of 3DCityDB](http://www.3dcitydb.org/3dcity
          ```` 
      4. Restart the server with `(root)$ service progresql restart
 
-    Test with `psql -h <server_IP_number> -d citydb_v3 -U citydb_user` (you can obtain you IP number
-
+    Test again with 
+    ````
+    psql -d citydb_v3 -U citydb_user
+    ````
+    and the network connection (from the server) with
+    ````
+    psql -h <server_IP_number> -d citydb_v3 -U citydb_user
+    ````
+ 
+ * Chapter 3.3.2 P. 100, Step 2: **Add the postgis extension**
+   - Make sure you use a PostGre user that has Superuser (that is a PostGre role denomination as opposed to the Unix root user: this can be asserted with `\du`) rights on the considered database. The following gives `Superuser`rights to the citydb_user user: 
+     ````
+     (root)$ su - postgres
+     (postgres)$ psql -d citydb_v3 -U postgres
+        # alter role citydb_user with superuser;
+     ````
+   - Add the postgis extension to the citydb_v3 database
+     ````
+     (root)$ su - citydb_user
+     (citydb_user)$ psql -d citydb_v3
+        # create extension postgis;
+     ````
  * Install Java Runtime Environment (version 8 or higher) (as [3DCityDB requirement](http://www.3dcitydb.org/3dcitydb/downloads/). We follow the ["Manual install" section of Ask Ubuntu(https://askubuntu.com/questions/521145/how-to-install-oracle-java-on-ubuntu-14-04)] (see also [here](https://www.mkyong.com/java/how-to-install-oracle-jdk-8-on-debian/):
      - assert your architecture (32 or 64 bits) with `arch` and download the [latest version of JRE-8 from Oracle](http://www.oracle.com/technology/software/index.html) (`jre-8u131-linux-x64.tar.gz` as of April 2017) (you'
      - ````
