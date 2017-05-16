@@ -39,7 +39,7 @@ Tested on Ubuntu 14.04.3 (`lsb_release -a` yields `Ubuntu 14.04.3 LTS, Release 1
 
  * Configure 3DCityDB to match your postgresql configuration:
 
-    * Modify the following script `<path_to_3DCityDB-Importer-Exporter>/3dcitydb/postgresql/CREATE_DB.sh`
+    * Modify the following script `<path_to_3DCityDB-Importer-Exporter>/3dcitydb/postgresql/CREATE_DB.sh`. It should like this:
 
   ````
      #!/bin/sh
