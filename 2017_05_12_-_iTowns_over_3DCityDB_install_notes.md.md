@@ -19,13 +19,16 @@ Tested on Ubuntu 14.04.3 (`lsb_release -a` yields `Ubuntu 14.04.3 LTS, Release 1
    psql -d citydb_v3 -U citydb_user
    ````
    If you get an error message of the form `psql: FATAL:  Peer authentication failed for user "citydb_user" `then
-     1. Edit the file `/etc/postgresql/X.Y/main/pg_hba.conf` (location may vary and edit as root or postgres user) and modify the local and host entries to read 
+     1. Obtain the server IP number  e.g. with the `ifconfig` command (below this IP is referred as ``<server_IP_number>`)  
+     2. Edit the file `/etc/postgresql/X.Y/main/pg_hba.conf` (location may vary and edit as root or postgres user) and modify the local and host entries to read 
          ```` 
          local all all trust
          ...
-         host all all 127.0.0.1/24 trust
+         host all all <server_IP_number>/24 trust
          ```` 
-     2. Restart the server with `(root)$ service progresql restart
+     3. Restart the server with `(root)$ service progresql restart
+
+    Test with `psql -h <server_IP_number> -d citydb_v3 -U citydb_user` (you can obtain you IP number
 ## References
  * The following install notes are a derivation of [https://github.com/MEPP-team/VCity/wiki/3DCityDB_2017_03_07.md](those previous notes).
  * Chapter 3 p. 93 of [3DCityDB reference manual](http://www.3dcitydb.org/3dcitydb/fileadmin/downloaddata/3DCityDB_Documentation_v3.3.pdf) describe the install notes. 
