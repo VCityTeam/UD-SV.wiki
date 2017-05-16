@@ -42,7 +42,23 @@ Tested on Ubuntu 14.04.3 (`lsb_release -a` yields `Ubuntu 14.04.3 LTS, Release 1
     * Modify the following script `<path_to_3DCityDB-Importer-Exporter>/3dcitydb/postgresql/CREATE_DB.sh`
 
   ````
-    
+     #!/bin/sh
+    # Shell script to create an instance of the 3D City Database
+    # on PostgreSQL/PostGIS
+
+    # Provide your database details here
+    export PGPORT=5432
+    export PGHOST=localhost
+    export PGUSER=citydb_user
+    export CITYDB=citydb_v3
+    export PGBIN=/usr/bin/
+
+    # cd to path of the shell script
+    cd "$( cd "$( dirname "$0" )" && pwd )" > /dev/null
+
+    # Run CREATE_DB.sql to create the 3D City Database instance
+    "$PGBIN/psql" -d "$CITYDB" -f "CREATE_DB.sql"
+
   ````
 
  * Launch the script
