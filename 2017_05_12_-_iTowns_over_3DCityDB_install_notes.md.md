@@ -67,9 +67,11 @@ We follow the [install documentation of 3DCityDB](http://www.3dcitydb.org/3dcity
        ````
      - Create a `/etc/profile.d/oraclejdk.sh` with ad-hoc content
 
- * Download 3DCityDB [here](http://www.3dcitydb.org/3dcitydb/downloads/) 
- 
- * Install it: Run `java -jar 3DCityDB-Importer-Exporter-3.3.1-Setup.jar` and follow installer steps.
+ * Download 3DCityDB software from [3DCityDB.org download site](http://www.3dcitydb.org/3dcitydb/downloads/) 
+     - `wget http://www.3dcitydb.org/3dcitydb/fileadmin/downloaddata/3DCityDB-Importer-Exporter-3.3.1-Setup.jar` 
+
+ * Install 3DCityDB and follow installer steps:
+     - `java -jar 3DCityDB-Importer-Exporter-3.3.1-Setup.jar` 
 
  * Configure 3DCityDB to match your postgresql configuration:
 
