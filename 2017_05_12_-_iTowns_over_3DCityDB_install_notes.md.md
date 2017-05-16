@@ -88,6 +88,7 @@ We follow the [install documentation of 3DCityDB](http://www.3dcitydb.org/3dcity
 
       ````
 
+ 
  * Run the script:
 
    ````
@@ -99,9 +100,35 @@ We follow the [install documentation of 3DCityDB](http://www.3dcitydb.org/3dcity
     * When asked for `Please enter the corresponding SRSName to be used in GML exports (e.g., urn:ogc:def:crs, crs:EPSG::3068, crs:EPSG::5783):` , enter : `crs:EPSG::3946`
     * When tables are initialized, quit db: `\q`
 
- * Launch 3DCityDB
- * Configure the connection
- * Choose a CityGML file and import
+* Start 3DCityDB:
+   ````
+      chmod u+x 3DCityDB-Importer-Exporter.sh
+      ./3DCityDB-Importer-Exporter.sh&
+   ````
+
+ * Go to database tab and change database connection to the following:
+
+   ````
+      Connection: new connection
+
+     Connection Details
+      Description: citydb_v3
+      Username: citydb_user
+      Password: 
+      Type: PostgreSQL/PostGIS
+      Server: localhost
+      Port:5432
+      Database: citydb_v3
+   ````
+
+   Hit `Connect button`
+ 
+ * Import a CityGML file: 
+   * Go back to import tab. 
+   * Hit browse and choose a CityGML file.
+   * Hit Import 
+
+ *Note: there is a console on the right side.* 
 
  
 ## References
