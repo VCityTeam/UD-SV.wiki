@@ -75,7 +75,16 @@ We follow the [install documentation of 3DCityDB](http://www.3dcitydb.org/3dcity
 
   ````
 
- * Launch the script
+ * Run the script:
+
+   ````
+      psql -d citydb_v3 -U citydb_user
+      citydb_v3=# \i <path_to_3DCityDB-Importer-Exporter>/3dcitydb/postgresql/CREATE_DB.sql
+   ````
+
+    * When asked for `Please enter a valid SRID (e.g., 3068 for DHDN/Soldner Berlin):` , enter : `3946` (standard coordinate system for Lyon)
+    * When asked for `Please enter the corresponding SRSName to be used in GML exports (e.g., urn:ogc:def:crs, crs:EPSG::3068, crs:EPSG::5783):` , enter : `crs:EPSG::3946`
+
  * Launch 3DCityDB
  * Configure the connection
  * Choose a CityGML file and import
