@@ -76,27 +76,17 @@ We follow the [install documentation of 3DCityDB](http://www.3dcitydb.org/3dcity
 
  * Configure 3DCityDB to match your postgresql configuration:
 
-    * Modify the following script `<path_to_3DCityDB-Importer-Exporter>/3dcitydb/postgresql/CREATE_DB.sh`. It should like this:
+    * Edit the shell variables of the "Provide your database details here" section of the `<path_to_3DCityDB-Importer-Exporter>/3dcitydb/postgresql/CREATE_DB.sh` script. After edition this section should look like:
 
-  ````
-     #!/bin/sh
-    # Shell script to create an instance of the 3D City Database
-    # on PostgreSQL/PostGIS
+      ````
+          # Provide your database details here
+          export PGPORT=5432
+          export PGHOST=localhost
+          export PGUSER=citydb_user
+          export CITYDB=citydb_v3
+          export PGBIN=/usr/bin/
 
-    # Provide your database details here
-    export PGPORT=5432
-    export PGHOST=localhost
-    export PGUSER=citydb_user
-    export CITYDB=citydb_v3
-    export PGBIN=/usr/bin/
-
-    # cd to path of the shell script
-    cd "$( cd "$( dirname "$0" )" && pwd )" > /dev/null
-
-    # Run CREATE_DB.sql to create the 3D City Database instance
-    "$PGBIN/psql" -d "$CITYDB" -f "CREATE_DB.sql"
-
-  ````
+      ````
 
  * Run the script:
 
