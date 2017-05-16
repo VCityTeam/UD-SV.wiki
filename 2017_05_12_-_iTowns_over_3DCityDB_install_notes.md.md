@@ -26,9 +26,10 @@ Tested on Ubuntu 14.04.3 (`lsb_release -a` yields `Ubuntu 14.04.3 LTS, Release 1
          ...
          host all all <server_IP_number>/24 trust
          ````
-     3. Edit the `/etc/postgresql/9.3/main/postgresql.conf` file and allow for IPV4 bindings (i.e. on which interfaces should PostgreSQL accept connections on)
+     3. Edit the `/etc/postgresql/9.3/main/postgresql.conf` file and allow for IPV4 bindings (i.e. on "which interfaces should PostgreSQL accept connections on" as opposed to specifying "who is allowed to connect to")
          ````
-         listen_addresses = '0.0.0.0' 
+         listen_addresses = '0.0.0.0'
+         port = 5432 
          ```` 
      4. Restart the server with `(root)$ service progresql restart
 
