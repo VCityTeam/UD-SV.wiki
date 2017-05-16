@@ -87,9 +87,7 @@ We follow the [install documentation of 3DCityDB](http://www.3dcitydb.org/3dcity
           export PGBIN=/usr/bin/
 
       ````
-
- 
- * Run the script:
+ * Chapter 3.3.2 P. 100, Step 3: **Execute the CREATE_DB script**
 
    ````
       psql -d citydb_v3 -U citydb_user
