@@ -35,6 +35,14 @@ Tested on Ubuntu 14.04.3 (`lsb_release -a` yields `Ubuntu 14.04.3 LTS, Release 1
 
     Test with `psql -h <server_IP_number> -d citydb_v3 -U citydb_user` (you can obtain you IP number
 
+ * Install Java Runtime Environment (version 8 or higher) (as [3DCityDB requirement](http://www.3dcitydb.org/3dcitydb/downloads/). We follow the ["Manual install" section of Ask Ubuntu(https://askubuntu.com/questions/521145/how-to-install-oracle-java-on-ubuntu-14-04)] (see also [here](https://www.mkyong.com/java/how-to-install-oracle-jdk-8-on-debian/):
+     - assert your architecture (32 or 64 bits) with `arch` and download the [latest version of JRE-8 from Oracle](http://www.oracle.com/technology/software/index.html) (`jre-8u131-linux-x64.tar.gz` as of April 2017) (you'
+     - ````
+       cd /tmp
+       tar zxvf jre-8u131-linux-x64.tar.gz
+       sudo mv jre1.8.0_131 /usr/lib/jvm/oracle_jre1.8.0_131
+       ````
+     
  * Download 3DCityDB [here](http://www.3dcitydb.org/3dcitydb/downloads/) and install it.
 
  * Configure 3DCityDB to match your postgresql configuration:
