@@ -29,6 +29,10 @@ Tested on Ubuntu 14.04.3 (`lsb_release -a` yields `Ubuntu 14.04.3 LTS, Release 1
      3. Restart the server with `(root)$ service progresql restart
 
     Test with `psql -h <server_IP_number> -d citydb_v3 -U citydb_user` (you can obtain you IP number
+
+* Download 3DCityDB [here](http://www.3dcitydb.org/3dcitydb/downloads/) and install it.
+
+ 
 ## References
  * The following install notes are a derivation of [those previous notes](https://github.com/MEPP-team/VCity/wiki/3DCityDB_2017_03_07.md).
  * Chapter 3 p. 93 of [3DCityDB reference manual](http://www.3dcitydb.org/3dcitydb/fileadmin/downloaddata/3DCityDB_Documentation_v3.3.pdf) describe the install notes. 
