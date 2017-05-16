@@ -84,6 +84,7 @@ We follow the [install documentation of 3DCityDB](http://www.3dcitydb.org/3dcity
 
     * When asked for `Please enter a valid SRID (e.g., 3068 for DHDN/Soldner Berlin):` , enter : `3946` (standard coordinate system for Lyon)
     * When asked for `Please enter the corresponding SRSName to be used in GML exports (e.g., urn:ogc:def:crs, crs:EPSG::3068, crs:EPSG::5783):` , enter : `crs:EPSG::3946`
+    * When tables are initialized, quit db: `\q`
 
  * Launch 3DCityDB
  * Configure the connection
