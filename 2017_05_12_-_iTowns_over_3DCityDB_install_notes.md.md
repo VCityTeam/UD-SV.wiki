@@ -43,7 +43,9 @@ Tested on Ubuntu 14.04.3 (`lsb_release -a` yields `Ubuntu 14.04.3 LTS, Release 1
        sudo mv jre1.8.0_131 /usr/lib/jvm/oracle_jre1.8.0_131
        ````
      
- * Download 3DCityDB [here](http://www.3dcitydb.org/3dcitydb/downloads/) and install it.
+ * Download 3DCityDB [here](http://www.3dcitydb.org/3dcitydb/downloads/) 
+ 
+ * Install it: Run `java -jar 3DCityDB-Importer-Exporter-3.3.1-Setup.jar` and follow installer steps.
 
  * Configure 3DCityDB to match your postgresql configuration:
 
