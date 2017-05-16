@@ -64,6 +64,7 @@ We follow the [install documentation of 3DCityDB](http://www.3dcitydb.org/3dcity
        tar zxvf jre-8u131-linux-x64.tar.gz
        sudo mv jre1.8.0_131 /usr/lib/jvm/oracle_jre1.8.0_131
        sudo update-alternatives --install /usr/bin/java java /usr/lib/jvm/oracle_jre1.8.0_131/bin/java 2000
+       rm -f jre-8u131-linux-x64.tar.gz
        ````
      - Create a `/etc/profile.d/oraclejdk.sh` with ad-hoc content
 
