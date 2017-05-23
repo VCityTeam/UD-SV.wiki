@@ -1,3 +1,5 @@
+The mature/updated version of the following install notes can be found [in rict Install subdirectory](https://github.com/MEPP-team/RICT/tree/master/Install/Install3DCityDB.md)
+
 ## On debian
 Tested on Ubuntu 14.04.3 (`lsb_release -a` yields `Ubuntu 14.04.3 LTS, Release 14.04, Codename trusty` and `more /etc/debian_version` yields `jessie/sid`)
 
