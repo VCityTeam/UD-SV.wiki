@@ -18,8 +18,9 @@ We follow the [install documentation of 3DCityDB](http://www.3dcitydb.org/3dcity
    (postgres)$ createdb -O citydb_user citydb_v3  # creates a new citydb_v3 database
    (postgres)$ exit
    ````
-   Test that the server is accessible with
+   Test that the server is accessible:
    ````
+   su - citydb_user
    psql -d citydb_v3 -U citydb_user
    ````
    If you get an error message of the form `psql: FATAL:  Peer authentication failed for user "citydb_user" `then
