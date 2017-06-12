@@ -24,10 +24,15 @@
 
 ## Add temporal support to Itowns 
 
-  * JGA : There might be no protocols handling temporal data. If not, we might need to contribute to 3d-tiles.
+### Client Side (Itowns)
 
+  * JGA: We probably need to create a new update function which uses old processes plus new ones allowing to handle temporality. We might also need to modify some processes (e.g. culling) which won't be the same when temporal.
 
-JGA advice: We probably need to create a new update function which uses old processes plus new ones about temporality. We might need to modify some processes (e.g. culling).
+### Server side
+
+### Transfer from server to client
+
+  * JGA : There might be no protocols handling urban temporal data. If not, we might need to contribute to 3d-tiles.
 
 JGA advice about how to transfer temporal data from server to Itowns via 3d-tiles protocol:
   * Send the temporal info (start date, end date) using metadata part of the tileset. This allows knowing if the data is valid
