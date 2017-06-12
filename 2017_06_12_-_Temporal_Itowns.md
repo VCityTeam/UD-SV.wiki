@@ -18,9 +18,15 @@ It might be interesting to introduce ourselves and to say what we would like to 
   * Each file of [this folder](https://github.com/iTowns/itowns2/tree/master/src/Process) contains processes grouped by thematic. These files can also contain the update function (not mandatory).
 
 ### Itowns' workflow
-
-  * preupdate(): function called when the scene is updated the first time (update function is not called at this moment). update() function is called on all the tiles that need updating. preupdate is used for initializations and computations only needed once. preupdate() returns a list of the first tiles which will be updated. Then the update() function is triggered on these tiles. The update() function also returns a list of tiles. These tiles are also updated. And so on until update() doesn't return any tile.
-
+ * preupdate() function: 
+   - called when the scene is updated the first time (update function is not called at this moment). 
+   - preupdate is used for initializations and computations only needed once. 
+   - returns a list of the first tiles which will be updated. 
+   - Then the update() function is triggered on these tiles.
+ * update() function 
+   - called on all the tiles that need updating. 
+   - The update() function also returns a list of tiles. These tiles are also updated. 
+   - And so on until update() doesn't return any tile.
 
 ## Add temporal support to Itowns 
 
