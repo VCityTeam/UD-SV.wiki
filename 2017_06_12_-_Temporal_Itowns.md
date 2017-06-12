@@ -1,8 +1,17 @@
-## TODO
+## How to proceed to contribute to Itowns
 
-  * Start by writting what we want to do realted to temporal and open an issue on github:
-     * What we want to do about temporality
-     * How we do it (1st proposition)
+General:
+  * It might be interesting to introduce ourselves and to say what we would like to add to Itowns. We can also say that we would be happy to be helped in these developments and to have feedback about them. This can be done using the mailing list of Itowns.
+
+Related to temporal:
+  * Before starting coding, open an issue on github about:
+     * What we want to do about temporality in Itowns
+     * How we might do it (First proposition)
+
+## General infos about Itowns 
+
+
+## First l
 
   * JGA : There might be no protocols handling temporal data. If not, we might need to contribute to 3d-tiles.
 
@@ -30,6 +39,3 @@ About the scene graph/tree:
 * it represents the geometric data organized in a tree
 * example: the childs can represent more detailed data in the case of an increasing LOD representation.
 * it can be created using semantic information (e.g. most important buildings at the top and less important ones at the leaves). But it contains only informations about when the data at these levels will be loaded. (Mainly)
-
-
-Note: It might be interresting to introduce ourselves and to state what we would like to do in itowns using the mailing list of itowns.
