@@ -26,7 +26,7 @@
 
 ### Client Side (Itowns)
 
-  * JGA: We probably need to create a new update function which uses old processes plus new ones allowing to handle temporality. We might also need to modify some processes (e.g. culling) which won't be the same when temporal.
+  * JGA: We probably need to create a new update function which uses old processes plus new ones allowing to handle temporality. We might also need to modify some processes (e.g. culling) which won't be the same with temporality.
 
 ### Server side
 
@@ -34,16 +34,15 @@
 
   * JGA : There might be no protocols handling urban temporal data. If not, we might need to contribute to 3d-tiles.
 
-JGA advice about how to transfer temporal data from server to Itowns via 3d-tiles protocol:
-  * Send the temporal info (start date, end date) using metadata part of the tileset. This allows knowing if the data is valid
+  * JGA advice about how to transfer temporal data from server to Itowns via 3d-tiles protocol: send the temporal info (start date, end date) using metadata part of the tileset. This allows knowing if the data is valid (according to its temporal info) before loading it.
+
+  * Possible problem: The data is grouped by tile which only contains geometry (not grouped by semantic). In order to only visualise some geometries of these tiles depending on which ones correspond to objects which have a valid time we need to check in the shader if the geometries have a valid temporal information.
 
 ## Add semantic information in Itowns
 
-In 3d-tiles there is a feature table and a bachtable. One of them allows to add semantic data and to link it to the geometry. This is not implemented yet in Itowns.
-
-Possible problem: The data is grouped by tile which only contains geometry. In order to only visualise some geometries of these tiles depending on which geometries correspond to objects which have a valid time we need to check in the shader if the geometries have a valid temporal information.
+  * In 3d-tiles standard there is a feature table and a batchtable. One of them allows to add semantic data and to link it to the geometry. This is not implemented yet in Itowns.
 
 About the scene graph/tree:
 * it represents the geometric data organized in a tree
-* example: the childs can represent more detailed data in the case of an increasing LOD representation.
-* it can be created using semantic information (e.g. most important buildings at the top and less important ones at the leaves). But it contains only informations about when the data at these levels will be loaded. (Mainly)
+* example: the children can represent more detailed data in case of an increasing LOD representation.
+* the tree can be created using semantic information (e.g. most important buildings at the top and less important ones at the leaves). But it only contains information about when the data at these levels will be loaded. (Mainly)
