@@ -7,4 +7,4 @@ Topic meetings
  * 2017 03 16: [[what about Hadoop / Apache Spark usage ?|2017_03_16_-_Using_Apache_Spark]]
 
 Notes
- * 2017 05 12: [[Installing iTowns over 3DCityDB|2017_05_12_-_iTowns_over_3DCityDB_install_notes.md]]
+ * 2017 05 12: [[Installing 3DCityDB|2017_05_12_-_iTowns_over_3DCityDB_install_notes.md]]
