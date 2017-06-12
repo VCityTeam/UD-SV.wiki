@@ -1,35 +1,38 @@
 ## How to proceed to contribute to Itowns
 
-General:
+### General
   * It might be interesting to introduce ourselves and to say what we would like to add to Itowns. We can also say that we would be happy to be helped in these developments and to have feedback about them. This can be done using the mailing list of Itowns.
 
-Related to temporal:
+### Related to temporal
   * Before starting coding, open an issue on github about:
      * What we want to do about temporality in Itowns
      * How we might do it (First proposition)
 
 ## General infos about Itowns 
 
+### Architecture notes
 
-## First l
+  * Provider: how do we get the data, how do we initialize it.
+
+  * Process (folder in src): Holds all the processes of Itowns. Each layer has one update() function (and one preupdate()). This function (update()) is customizable and can call any process. When the scene is updated (when the camera moves or when something changes in the scene), the update() function is triggered.
+  * Each file of [this folder](https://github.com/iTowns/itowns2/tree/master/src/Process) contains processes grouped by thematic. These files can also contain the update function (not mandatory).
+
+### Itowns' workflow
+
+  * preupdate(): function called when the scene is updated the first time (update function is not called at this moment). update() function is called on all the tiles that need updating. preupdate is used for initializations and computations only needed once. preupdate() returns a list of the first tiles which will be updated. Then the update() function is triggered on these tiles. The update() function also returns a list of tiles. These tiles are also updated. And so on until update() doesn't return any tile.
+
+
+## Add temporal support to Itowns 
 
   * JGA : There might be no protocols handling temporal data. If not, we might need to contribute to 3d-tiles.
 
-  * Where to contribute in Itowns:
-
-Provider: how do we get the data, how do we initialize it
-Process: Holds all the processes of Itowns. Each layer has one update function (and one preupdate). This function is customizable and can call any process. When the scene is updated (when the camera moves or when something changes in the scene), the processes called by the update function are triggered.
 
 JGA advice: We probably need to create a new update function which uses old processes plus new ones about temporality. We might need to modify some processes (e.g. culling).
 
-Note: One file in process folder contains the processes organized by thematic and can also contain the update function (not mandatory).
-
-preupdate: function called when the scene is updated the first time (update function is not called at this moment). update() function is called on all the tiles that need updating. preupdate is used for initializations and computations only needed once.
-
-The preupdate function returns a list of the first tiles which will be updated. Then the update function is triggered on these tiles. The update function also returns a list of tiles. These tiles are also updated. And so on...
-
 JGA advice about how to transfer temporal data from server to Itowns via 3d-tiles protocol:
   * Send the temporal info (start date, end date) using metadata part of the tileset. This allows knowing if the data is valid
+
+## Add semantic information in Itowns
 
 In 3d-tiles there is a feature table and a bachtable. One of them allows to add semantic data and to link it to the geometry. This is not implemented yet in Itowns.
 
