@@ -38,7 +38,7 @@ It might be interesting to introduce ourselves and to say what we would like to 
 
 ### Transfer from server to client
 
-  * JGA : There might be no protocols handling urban temporal data. If not, we might need to contribute to 3d-tiles.
+  * JGA : There might be no protocols handling urban temporal data. If not, we might need to contribute to 3d-tiles (whose developers [envisioned a temporal aspect](https://github.com/AnalyticalGraphicsInc/3d-tiles/issues/102)
 
   * JGA advice about how to transfer temporal data from server to Itowns via 3d-tiles protocol: send the temporal info (start date, end date) using metadata part of the tileset. This allows knowing if the data is valid (according to its temporal info) before loading it.
 
