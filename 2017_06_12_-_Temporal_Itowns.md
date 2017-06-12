@@ -1,7 +1,7 @@
 ## How to proceed to contribute to Itowns
 
 ### General
-  * It might be interesting to introduce ourselves and to say what we would like to add to Itowns. We can also say that we would be happy to be helped in these developments and to have feedback about them. This can be done using the mailing list of Itowns.
+It might be interesting to introduce ourselves and to say what we would like to add to Itowns. We can also say that we would be happy to be helped in these developments and to have feedback about them. This can be done using the mailing list of Itowns.
 
 ### Related to temporal
   * Before starting coding, open an issue on github about:
@@ -14,7 +14,7 @@
 
   * Provider: how do we get the data, how do we initialize it.
 
-  * Process (folder in src): Holds all the processes of Itowns. Each layer has one update() function (and one preupdate()). This function (update()) is customizable and can call any process. When the scene is updated (when the camera moves or when something changes in the scene), the update() function is triggered.
+  * Process ([folder in src](https://github.com/iTowns/itowns2/tree/master/src/Process)): Holds all the processes of Itowns. Each layer has one update() function (and one preupdate()). This function (update()) is customizable and can call any process. When the scene is updated (when the camera moves or when something changes in the scene), the update() function is triggered.
   * Each file of [this folder](https://github.com/iTowns/itowns2/tree/master/src/Process) contains processes grouped by thematic. These files can also contain the update function (not mandatory).
 
 ### Itowns' workflow
