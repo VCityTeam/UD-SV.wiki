@@ -1,0 +1,3 @@
+Attendees: VJA, EBO
+ * We need to adapt the [database installation process](https://github.com/MEPP-team/RICT/blob/master/Install.md#data-base-add-bounding-box-data-to-database-jga-specific--install-the-http-server) as provided by Oslandia in order for the database "behind 3DCityDB" to be itwons ready.
+ * This will require adpating/extending [Oslandia's building server](https://github.com/Oslandia/building-server.git) code.
