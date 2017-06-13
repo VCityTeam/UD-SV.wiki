@@ -29,6 +29,7 @@ Attendees: VJA, EBO
      ````
      select classname from objectclass where id IN ( select objectclass_id from cityobject );
      ````
+ * Retrieving the `srs` from the base: `select * from database_srs;` 
 
 ## Concerning the bounding boxes
  * GGE: CityGML provides bounding boxes. Running building-server.pys might thus be both a loss of time (deploying building-server.py) and of space (creating an additional table in the database). If one works on a 3DCityDB build database (that will naturally be fed with CityGML data and thus providing the bounding boxes), adapting a 3DCityDB database to Itowns might only require to change the flask adapter !
