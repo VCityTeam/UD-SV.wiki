@@ -8,12 +8,13 @@ Attendees: VJA, EBO
  * GGE: since this is public stick with using MEPP-team for the time being.
  * It seems that building-server can access the database through sql network queries (to be asserted). Thus the process goes:
     - Prepare context 
-      * on the vm server (the host of the postgre database) by duplicating, at the postgre level, the citydb_demo database (that must remain stable) into citydb_dev or citydb_my-devel-name 
-      * fork into the organization (say myOrg) [Oslandia's building server](https://github.com/Oslandia/building-server.git)
+       * (just once) fork into the organization (say myOrg) [Oslandia's building server](https://github.com/Oslandia/building-server.git)
+      * (as many times as devel environments are needed) on the vm server (the host of the postgre database) by duplicating, at the postgre level, the citydb_demo database (that must remain stable) into citydb_dev or citydb_my-devel-name      
     - working cycle
       * fork/clone the myOrg/building-server git repository within your favorite devel environment (desktop or team vm server)
       * patch your code
-      * run the patched it against a dev copy of the database (on the vm server)
+      * run the patched building-server against a myServer:citydb_dev database (over the net)
+      * commit your succeful patch
 
 ## Concerning the bounding boxes
  * GGE: CityGML provides bounding boxes. Running building-server.pys might thus be both a loss of time (deploying building-server.py) and of space (creating an additional table in the database). If one works on a 3DCityDB build database (that will naturally be fed with CityGML data and thus providing the bounding boxes), adapting a 3DCityDB database to Itowns might only require to change the flask adapter !
