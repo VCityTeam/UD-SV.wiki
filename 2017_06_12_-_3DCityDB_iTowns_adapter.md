@@ -34,3 +34,26 @@ Attendees: VJA, EBO
 ## Concerning the bounding boxes
  * GGE: CityGML provides bounding boxes. Running building-server.pys might thus be both a loss of time (deploying building-server.py) and of space (creating an additional table in the database). If one works on a 3DCityDB build database (that will naturally be fed with CityGML data and thus providing the bounding boxes), adapting a 3DCityDB database to Itowns might only require to change the flask adapter !
  * VJA/EBO: we must ask JGA if this would be possible and how to do it. 
+
+## Reached point after this session
+
+Running the building-server-processdb.py script fails with the error:
+
+````
+1879.545501000015
+1111.2461350001395
+Query time : 3.321798324584961
+Quadtree creation total time : 8.177662134170532
+Traceback (most recent call last):
+  File "building-server-processdb.py", line 236, in <module>
+    initDB(args.city, cityconf, args.score)
+  File "building-server-processdb.py", line 107, in initDB
+    Session.update_table(city, i, j[2], j[0])
+  File "/home/vincent/Documents/VCity_dev/web/building-server.git/building_server/database.py", line 255, in update_table
+    cls.db.cursor().execute(sql)
+  File "/home/vincent/Documents/VCity_dev/web/building-server.git/venv/lib/python3.5/site-packages/psycopg2/extras.py", line 316, in execute
+    return super(NamedTupleCursor, self).execute(query, vars)
+psycopg2.DataError: value too long for type character varying(10)
+````
+
+We think that one of the query arguments size should not be longer than 10.
