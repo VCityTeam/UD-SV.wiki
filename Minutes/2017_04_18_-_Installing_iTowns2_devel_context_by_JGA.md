@@ -96,6 +96,7 @@ cities:
     attributes: []
     featurespertile: 20
 ````
+Prior to launching building-server assert that the postgre server accepts requests from your client with the command `psql -h <my-postgre-server> -d lyon -U myuser`. If you get messages of the form `no pg_hba.conf entry for host <your_client_ip>` then refer above to the pg_hba.conf configuration stage.
 
 Then launch
 ````
