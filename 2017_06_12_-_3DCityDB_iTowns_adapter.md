@@ -17,7 +17,14 @@ Attendees: VJA, EBO
       * commit your successful patch
 
 ## Configuring building-server notes
- * The database structure (which is a sub-set of 3DCityDB structure) related to a building [as store in our 3DCityDB database](https://github.com/MEPP-team/VCity/wiki/3DCityDB_2017_03_07.md#relevant-tables) 
+ * The database structure (which is a sub-set of 3DCityDB structure) related to a building [as store in our 3DCityDB database](https://github.com/MEPP-team/VCity/wiki/3DCityDB_2017_03_07.md#relevant-tables)
+ * Retrieving the [global extent](https://github.com/MEPP-team/RICT/wiki/2017_04_18_-_Installing_iTowns2_devel_context_by_JGA#data-base-add-bounding-box-data-to-database-jga-specific):
+   - We match all objects with `Building` in their classname
+     ```` 
+     select ST_extent(geometry) from surface_geometry where cityobject_id IN (
+        select id from cityobject where objectclass_id IN (
+           select id from objectclass where classname LIKE '%Building%'));
+     ````
 
 ## Concerning the bounding boxes
  * GGE: CityGML provides bounding boxes. Running building-server.pys might thus be both a loss of time (deploying building-server.py) and of space (creating an additional table in the database). If one works on a 3DCityDB build database (that will naturally be fed with CityGML data and thus providing the bounding boxes), adapting a 3DCityDB database to Itowns might only require to change the flask adapter !
