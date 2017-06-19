@@ -68,6 +68,10 @@ JGA said (2017 June 19):
 Patch the code to allow bigger quadtree keys. Look for `varchar(10)` in `database.py` `building-server-process.py`
 and replace that code with `varchar(300)` (because 300 is "big enough": we did choose [300](https://en.wikipedia.org/wiki/300_(film)) for a good reason: ignorance).
 
+The rest API seems to be functional. Yet when placing a request on `/GetCity` with the ad-hoc city as argument, the response body is empty. 
+The code seems to be in `building_server.py/server.py` in `GetCity.run()` but debuging this code is not trivial since it gets invocated within the USWGI server context. 
+And the log file configured within `building-server.git/conf/building.uwsgi.yml` only logs the request...
+
 ## Tools to generate database tables diagram with postgresql
  * [schemaspy](https://stackoverflow.com/questions/3223770/tools-to-generate-database-tables-diagram-with-postgresql) looked promising but couldn't make it work. Whatever arguments you provide for host, port, password it will generate something in `./schemapy/index.html` instead of complaining about wrong authentication (or could it be that is a social engineering scam to obtain the access codes?)
 * Note: Mysql-workbench only works with MySQL...
