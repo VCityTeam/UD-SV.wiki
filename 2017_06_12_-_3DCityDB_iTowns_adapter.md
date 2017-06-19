@@ -58,10 +58,15 @@ psycopg2.DataError: value too long for type character varying(10)
 JGA said (2017 June 19): 
  - this error message means that the type of the identifier of the tile within the base is too small. Thus at some points when trying to store a geometry for too numerous objects the identifier becomes too big.
  - This is due to the fact that Building-server was conceived to deal with buildings. But for us geometries are triangles (thus many more objects). Thus the build quadtree will be much deeper and blow up at some point.
- - Previously the original table went `(building_id, geom)` and building-server would both add a trailing tile column (to obtain `(building_id, geom)` which is an invasive handling of geometries) and also adds a new table `(tile,Box3D)`
+ - Previously the original table went `(building_id, geom)` and building-server would both adds a trailing tile column (to obtain `(building_id, geom, tile)` which is an invasive handling of geometries) and also adds a new table `(tile,Box3D)`
  - The solution for our adaptation: 
-   - create a new table (or possibly a view) `building_id, geometry`. Note that this requires to be able to aggregate all the geometries of a considered building.
-   - and building server will now work as before by adding a new `(tile,Box3D)` table
+   1. create a new table (or possibly a view) `building_id, geometry`. Note that this requires to be able to aggregate all the geometries of a considered building,
+   2. create a new `(building_id, tile)` table. Note: this is less invasive than adding a trailing tile column to our existing table 
+   3. run building server that will now work as before by adding a new `(tile,Box3D)` table
+
+### Plan B to JGA's advice (temporary quick and dirty fix)
+Patch the code to allow bigger quadtree keys. Look for `varchar(10)` in `database.py` `building-server-process.py`
+and replace that code with `varchar(300)` (because 300 is "big enough": we did choose [300](https://en.wikipedia.org/wiki/300_(film)) for a good reason: ignorance).
 
 ## Tools to generate database tables diagram with postgresql
  * [schemaspy](https://stackoverflow.com/questions/3223770/tools-to-generate-database-tables-diagram-with-postgresql) looked promising but couldn't make it work. Whatever arguments you provide for host, port, password it will generate something in `./schemapy/index.html` instead of complaining about wrong authentication (or could it be that is a social engineering scam to obtain the access codes?)
