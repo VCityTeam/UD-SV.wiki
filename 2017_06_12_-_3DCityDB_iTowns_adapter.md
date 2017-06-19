@@ -62,3 +62,8 @@ JGA said (2017 June 19):
  - The solution for our adaptation: 
    - create a new table (or possibly a view) `building_id, geometry`. Note that this requires to be able to aggregate all the geometries of a considered building.
    - and building server will now work as before by adding a new `(tile,Box3D)` table
+
+## Tools to generate database tables diagram with postgresql
+ * [schemaspy](https://stackoverflow.com/questions/3223770/tools-to-generate-database-tables-diagram-with-postgresql) looked promising but couldn't make it work. Whatever arguments you provide for host, port, password it will generate something in `./schemapy/index.html` instead of complaining about wrong authentication (or could it be that is a social engineering scam to obtain the access codes?)
+* Note: Mysql-workbench only works with MySQL...
+ When looking for tools to 
