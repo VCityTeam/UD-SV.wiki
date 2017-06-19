@@ -55,5 +55,10 @@ Traceback (most recent call last):
     return super(NamedTupleCursor, self).execute(query, vars)
 psycopg2.DataError: value too long for type character varying(10)
 ````
-
-We think that one of the query arguments size should not be longer than 10.
+JGA said (2017 June 19): 
+ - this error message means that the type of the identifier of the tile within the base is too small. Thus at some points when trying to store a geometry for too numerous objects the identifier becomes too big.
+ - This is due to the fact that Building-server was conceived to deal with buildings. But for us geometries are triangles (thus many more objects). Thus the build quadtree will be much deeper and blow up at some point.
+ - Previously the original table went `(building_id, geom)` and building-server would both add a trailing tile column (to obtain `(building_id, geom)` which is an invasive handling of geometries) and also adds a new table `(tile,Box3D)`
+ - The solution for our adaptation: 
+   - create a new table (or possibly a view) `building_id, geometry`. Note that this requires to be able to aggregate all the geometries of a considered building.
+   - and building server will now work as before by adding a new `(tile,Box3D)` table
