@@ -69,8 +69,20 @@ Patch the code to allow bigger quadtree keys. Look for `varchar(10)` in `databas
 and replace that code with `varchar(300)` (because 300 is "big enough": we did choose [300](https://en.wikipedia.org/wiki/300_(film)) for a good reason: ignorance).
 
 The rest API seems to be functional. Yet when placing a request on `/GetCity` with the ad-hoc city as argument, the response body is empty. 
-The code seems to be in `building_server.py/server.py` in `GetCity.run()` but debuging this code is not trivial since it gets invocated within the USWGI server context. 
+The code seems to be in `building_server.py/server.py` in `GetCity.run()` but debugging (by pacthing code with debug print()) this code is not trivial since it gets invocated within the USWGI server context. 
 And the log file configured within `building-server.git/conf/building.uwsgi.yml` only logs the request...
+
+### 2017 06 21 session with JGA
+Lessons learned from JGA:
+ * The mistake for not obtaining logs after patching server.py code was that...you need to relaunch the server!
+ * Second mistake (**not ours**): the reference code has changed (**developers should inform their users!**). The reference code is now `https://github.com/itowns/itowns2.git` when previously it was `https://github.com/Jeremy.Gaillard/itowns2.git`.
+ * **Warning (process change)**: this updated repository doesn't have the proper `itowns2/Examples/planar.html` that defines the ad-hoc 3d-tile geometry for Lyon. This is because they are no public data and hence such an example cannot be placed into the repository. A new version of Install.md [documents the new installation process](https://github.com/MEPP-team/RICT/blob/master/Install.md) 
+ * JGA warnings:
+   * the geometries present the considered database is too finely grained (down to simple triangles). One can see this with e.g. an sql request of the form `SELECT ST_astext(geometry) from surface_geometry limit 5;`
+   * One must thus aggregate those geometries into so called "multi polygon" geometries. They are two ways to do that at the postgis level:
+    - either use [st_multi](https://postgis.net/docs/manual-2.3/ST_Multi.html) that transforms a geometry into multi polygon for which a transformed request is of the form  `SELECT ST_astext(st_multi(geometry)) from surface_geometry limit 5;`
+    - or use [st_collect](https://postgis.net/docs/manual-2.3/ST_Collect.html) that aggregates geometries into multi polygon.`SELECT ST_astext(st_collect(geometry)) from surface_geometry limit 5;`
+    - note: `st_union` is too slow for our "on the fly" itowns strategy.
 
 ## Tools to generate database tables diagram with postgresql
  * [schemaspy](https://stackoverflow.com/questions/3223770/tools-to-generate-database-tables-diagram-with-postgresql) looked promising but couldn't make it work. Whatever arguments you provide for host, port, password it will generate something in `./schemapy/index.html` instead of complaining about wrong authentication (or could it be that is a social engineering scam to obtain the access codes?)
