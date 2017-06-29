@@ -35,6 +35,11 @@ Attendees: VJA, EBO
  * GGE: CityGML provides bounding boxes. Running building-server.pys might thus be both a loss of time (deploying building-server.py) and of space (creating an additional table in the database). If one works on a 3DCityDB build database (that will naturally be fed with CityGML data and thus providing the bounding boxes), adapting a 3DCityDB database to Itowns might only require to change the flask adapter !
  * VJA/EBO: we must ask JGA if this would be possible and how to do it. 
 
+## Adapt queries from building-server to match 3DCityDB tables
+
+ * Search for `gid` in all files of building-server and replace it by `id`. (Normally `gid` only occurs in `database.py`, `server.py` and `building-server-processdb.py`)
+ * Search for `geom` in all files of building-server and replace it by `geometry`. (Normally `gid` only occurs in `database.py` and `server.py`)
+
 ## Reached point after this session
 
 Running the building-server-processdb.py script fails with the error:
