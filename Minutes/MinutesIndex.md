@@ -1,4 +1,5 @@
 Topic meetings
+ * 2017 06 29: [[3DCityDB iTowns adapter - Plan A|2017_06_29_-_3DCityDB_iTowns_adapter]]
  * 2017 06 21: [[architecture next step|2017_06_21_-_Architecture_next_step]]
  * 2017 06 12: [[3DCityDB iTowns adapter|2017_06_12_-_3DCityDB_iTowns_adapter]]
  * 2017 06 12: [[Adding Temporality in Itowns2|2017_06_12_-_Temporal_Itowns]]
