@@ -36,9 +36,11 @@ Attendees: VJA, EBO
  * VJA/EBO: we must ask JGA if this would be possible and how to do it. 
 
 ## Adapt queries from building-server to match 3DCityDB tables
-
- * Search for `gid` in all files of building-server and replace it by `id`. (Normally `gid` only occurs in `database.py`, `server.py` and `building-server-processdb.py`)
- * Search for `geom` in all files of building-server and replace it by `geometry`. (Normally `gid` only occurs in `database.py` and `server.py`)
+Notes: in the following the concerned/required files you need to modify eventually boil down to `database.py`, `server.py` and `building-server-processdb.py` (you can drop tests...)
+ * Search for `gid` in all files of building-server
+    - within those files replace any occurrence of `gid` within string literals (`'gid'` or `"gid"`) with `id`
+    - note: you can omit documentation strings, variable names, parameters of function definition and calls. Basically you only need to change what concerns SQL requests and aliases within answers.
+ * Do a similar substitution of `"geom"` to `"geometry"`.
 
 ## Reached point after this session
 
