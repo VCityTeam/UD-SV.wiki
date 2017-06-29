@@ -1,0 +1,1 @@
+Why do we have to define the extend in conf/building.yml. Why not do it directly in the code on the server ?
