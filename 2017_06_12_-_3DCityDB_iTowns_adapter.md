@@ -72,8 +72,10 @@ JGA said (2017 June 19):
    3. run building server that will now work as before by adding a new `(tile,Box3D)` table
 
 ### Plan B to JGA's advice (temporary quick and dirty fix)
-Patch the code to allow bigger quadtree keys. Look for `varchar(10)` in `database.py` `building-server-process.py`
+Patch the code to allow bigger quadtree keys. Look for `varchar(10)` in `database.py` `building-server-processdb.py`
 and replace that code with `varchar(300)` (because 300 is "big enough": we did choose [300](https://en.wikipedia.org/wiki/300_(film)) for a good reason: ignorance).
+
+In `conf/building-server.git`, change `featurespertile` to 2000 (again an arbitrary value). `featurespertile` is the number of geometries linked to each tile. One geometry in JGA's context corresponds to one building. In our context, it corresponds to one polygon. Thus, this modification allows to have more than 20 polygons per tile.
 
 The rest API seems to be functional. Yet when placing a request on `/GetCity` with the ad-hoc city as argument, the response body is empty. 
 The code seems to be in `building_server.py/server.py` in `GetCity.run()` but debugging (by pacthing code with debug print()) this code is not trivial since it gets invocated within the USWGI server context. 
