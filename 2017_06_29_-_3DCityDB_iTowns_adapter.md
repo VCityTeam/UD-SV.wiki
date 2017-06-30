@@ -18,6 +18,7 @@ After discussion with JGA, the actual workflow goes:
 
 This is the "Plan B" referred [here](https://github.com/MEPP-team/RICT/wiki/2017_06_12_-_3DCityDB_iTowns_adapter).
 
+
 Open Questions:
 
   * Why do we have to define the extent in conf/building.yml. Why not do it directly in the code on the server ?
@@ -25,3 +26,9 @@ Open Questions:
 
 Discoveries:
   * BoundarySurfaces are grouped in one table named `thematic_surface`
+
+## Reached point after first session
+
+  * We group the geometries by semantic objects at the lowest levels of the semantic hierarchy of the data. (as opposed to JGA's way to grouping it by building). --> Arguments to come...
+  * We send and id with each group of geometry, allowing to be able to retrieve additional information in the database when there is an interaction with it (client-side).
+  * For a usecase that goes like: As an historian I want to annotate a part of wall. If the lowest level in the semantic hierarchy is the wall, then we only have an id corresponding to the wall client-side (i.e. we lost the polygon subdivisision originally present in the database). In this case, the client will ask the server for all the geometries of this wall which will be displayed. Then, the user can annotate the wall alongside these polygons. To store the annoation in the database, a new table can for instance be created and containing the id of the annotated geometries and the annotation.
