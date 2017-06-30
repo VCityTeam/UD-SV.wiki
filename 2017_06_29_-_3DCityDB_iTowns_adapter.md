@@ -12,7 +12,7 @@ After discussion with JGA, the actual workflow goes:
 
   * After running the script:
 
-        ![](Pictures/database_JGA_v2.png)
+       ![](Pictures/database_JGA_v2.png)
 
 ## Adapt building server to fetch data from 3DCityDB and to visualize it in iTowns
 
