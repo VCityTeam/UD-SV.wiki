@@ -16,8 +16,9 @@ After discussion with JGA, the actual workflow goes:
 
 ## Adapt building server to fetch data from 3DCityDB and to visualize it in iTowns
 
+This is the "Plan B" referred [here](https://github.com/MEPP-team/RICT/wiki/2017_06_12_-_3DCityDB_iTowns_adapter).
 
+Open Questions:
 
-https://github.com/MEPP-team/RICT/wiki/2017_06_12_-_3DCityDB_iTowns_adapter
-
-Why do we have to define the extend in conf/building.yml. Why not do it directly in the code on the server ?
+  * Why do we have to define the extent in conf/building.yml. Why not do it directly in the code on the server ?
+  * Where is located the semantic hierarchy in 3DCityDB ? 
