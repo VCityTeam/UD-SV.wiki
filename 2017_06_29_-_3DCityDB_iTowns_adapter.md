@@ -22,3 +22,6 @@ Open Questions:
 
   * Why do we have to define the extent in conf/building.yml. Why not do it directly in the code on the server ?
   * Where is located the semantic hierarchy in 3DCityDB ? 
+
+Discoveries:
+  * BoundarySurfaces are grouped in one table named `thematic_surface`
