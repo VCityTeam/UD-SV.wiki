@@ -16,7 +16,7 @@ After discussion with JGA, the actual workflow goes:
 
 ## Adapt building server to fetch data from 3DCityDB and to visualize it in iTowns
 
-This is the "Plan B" referred [here](https://github.com/MEPP-team/RICT/wiki/2017_06_12_-_3DCityDB_iTowns_adapter).
+This is the "Plan A" referred [here](https://github.com/MEPP-team/RICT/wiki/2017_06_12_-_3DCityDB_iTowns_adapter).
 
 
 Open Questions:
