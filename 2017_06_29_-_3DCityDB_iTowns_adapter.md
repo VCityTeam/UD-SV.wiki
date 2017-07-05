@@ -37,3 +37,4 @@ Discoveries:
 
 * We want to attach the id of each geometry (polygons in the database) which is in surface_geometry table of the database when encoding the tiles into 3dtiles format. This might be done using b3dm (gltf is for geometries while b3dm is for metadata and gltf is encapsulated in b3dm).
 * We must think of extending the API of building-server which is actually located in building/server/database.py in order to increase its modularity and to add more queries based on the semantic informations present in the database (such as getBuildings, getBgrides, getRoofs, etc.)
+* Contributions are for now made to [this branch](https://github.com/MEPP-team/building-server/tree/3dcitydb) or to [this one](https://github.com/MEPP-team/building-server/tree/3d-tiles-Plan_B). We must choose!
