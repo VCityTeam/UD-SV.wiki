@@ -10,9 +10,13 @@ After discussion with JGA, the actual workflow goes:
 
        ![](Pictures/database_JGA_v1.png)
 
-  * After running the script:
+  * ~After running the script~:
 
        ![](Pictures/database_JGA_v2.png)
+
+  * Updated version of the database:
+
+       ![](Pictures/database_JGA_v3.png)
 
 ## Adapt building server to fetch data from 3DCityDB and to visualize it in iTowns
 
