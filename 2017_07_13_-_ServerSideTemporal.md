@@ -20,7 +20,7 @@ But in the database actually, we stock 1 id per building so the building in 1940
 
 so we want change or adapt the database to change this. 
 
-The workflow is detailed here :
+The workflow is detailed here:
 
 ![](Pictures/Workflow_For_Temporal_Server_Side.png)
 
