@@ -14,7 +14,7 @@ We have two choices to add temporal information to the original tileset: either 
 
 We don't chose now, because:
 
-We want to change the building when the date change **and** the building change, if the building don't change we don't want reload the building.
+We want to change the building when the date change **and** the building change, if the building don't change we don't want reload this.
 
 But in the database actually, we stock 1 id per building so the building in 1940 for example have the id: 30 and the same building in 1950 have the id: 31.
 
