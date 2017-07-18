@@ -6,19 +6,21 @@ The workflow is described [here](https://github.com/MEPP-team/RICT/blob/master/D
 
 ````
 3. the 3Dtiles-server forwards the request to a DBCity server
-4. the DBCity server replies with a collection of a cityobjects to the 3Dtiles-server
+4. the 3DBCity server replies with a collection of a cityobjects to the 3Dtiles-server
 5. 3Dtiles-server packages the answer into a b3dm object that it handles over to the iTowns framework
 ````
 
-We have two choices to add temporal information to the original tileset: either we add a temporal information to each tile (so the temporal information is added to 3d-tiles standard) or we can add temporal information to each geometry by adding it into each b3dm file.
+Note: The client (iTowns) only knows the hierarchy of the tiles and when it needs to display a region, it gets the geometries of the tiles that are in this region.
 
-We don't chose now, because:
+Each city object has a creationDate and a terminationDate (refer to the following schema extracted from CityGML 2.0 documentation):
 
-We want to change the building when the date change **and** the building change, if the building don't change we don't want reload this.
+![](Pictures/CityGMLCore.png)
 
-But in the database actually, we stock 1 id per building so the building in 1940, for example, have the id: 30 and the same building in 1950 have the id: 31.
+We have two choices to use this temporal information:
 
-so we want change or adapt the database to change this. 
+1. We leave this information in the database. When the client wants to display a region at a date d, it asks to the server the tiles in this region at this date d and also sends the actual display date (0 if not applicable). The server computes the new city objects at this date d compared to the actual date of display and send them to the client. There is a problem for the city objects that should not be displayed anymore (how to know that we shouldn’t display them?). We could send this information to the client in addition to the new city objects.
+
+2. We propose a 4D evolution of 3D-tiles (4D-tiles ?) : 3D-tiles + temporal. Each tile has then a bounding volume and a temporal interval of existence (corresponding to creationDate and terminationDate). We then need to change the way tilesets are constructed for considering the temporal information. Indeed, if we don't, we might have tiles with objects close to each other in the spatial dimension but existing on very disparate time periods. On the client side, we will choose if a tile is displayed not only based on its 3D bounding volume but also on its temporal existence. If a tile is displayed at a date d but a city object in the tile doesn't exist at this date d, then we will use culling process to no display this city object (kind of a temporal culling by city object). This might be done using the batch_id of the geometries (from gltf).  
 
 The workflow is detailed here:
 
