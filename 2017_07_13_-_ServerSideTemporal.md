@@ -26,3 +26,4 @@ The workflow is detailed here:
 
 ![](Pictures/Workflow_For_Temporal_Server_Side.png)
 
+We choose solution 2.
