@@ -26,12 +26,12 @@ We leave this information in the database. When the client wants to display a re
 
 We propose a 4D evolution of 3D-tiles (4D-tiles ?) : 3D-tiles + temporal. Each tile has then a bounding volume and a temporal interval of existence (corresponding to creationDate and terminationDate). We then need to change the way tilesets are constructed for considering the temporal information. Indeed, if we don't, we might have tiles with objects close to each other in the spatial dimension but existing on very disparate time periods. On the client side, we will choose if a tile is displayed not only based on its 3D bounding volume but also on its temporal existence. If a tile is displayed at a date d but a city object in the tile doesn't exist at this date d, then we will use culling process to not display this city object (kind of a temporal culling by city object).
 
+We choose solution 2.
 
 The workflow is detailed here:
 
 ![](Pictures/Workflow_For_Temporal_Server_Side.png)
 
-We choose solution 2.
 
 Currently, we know the valid period of each tile. This period begins at the earliest starting date among the city objects in the tile and end at the latest ending date among these. It might be possible that some objects don't exist at a certain date for which a tile is diplayed ( because the date is in the valid period of the tile but not in the valid period of the object).
 The problem is that with the method proposed above, we don't know the valid period of a city object on the client side. For that, we propose the following method:
