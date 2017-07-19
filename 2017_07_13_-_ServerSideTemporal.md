@@ -38,3 +38,5 @@ The problem is that with the method proposed above, we don't know the valid peri
   
 Currently, in the gltf file each geometry has an id named: batch_id. In the b3dm header there is metadata associated to each batch_id, we use these metadata to add the temporal information to the geometries.
 In the client, we use these temporal information to know if a city object should be displayed or not. This comparison process is done in the shaders.
+
+![](Pictures/B3dmExplication.png)
