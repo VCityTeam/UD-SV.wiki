@@ -26,6 +26,8 @@ We leave this information in the database. When the client wants to display a re
 
 We propose a 4D evolution of 3D-tiles (4D-tiles ?) : 3D-tiles + temporal. Each tile has then a bounding volume and a temporal interval of existence (corresponding to creationDate and terminationDate). We then need to change the way tilesets are constructed for considering the temporal information. Indeed, if we don't, we might have tiles with objects close to each other in the spatial dimension but existing on very disparate time periods. On the client side, we will choose if a tile is displayed not only based on its 3D bounding volume but also on its temporal existence. If a tile is displayed at a date d but a city object in the tile doesn't exist at this date d, then we will use culling process to no display this city object (kind of a temporal culling by city object).
 
+Regarding the culling process: 
+ 
 For know to display the building we put the temporal in the header of b3dm.
 We have actually a batch_id in gltf and b3dm, it's an identify for each building or part of them. We add an information, the temporal, to the b3dm and we compare both information (the batch_id and the temporal) to know what date is associated which building. 
 
