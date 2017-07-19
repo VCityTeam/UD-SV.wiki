@@ -32,11 +32,11 @@ The workflow is detailed here:
 
 ![](Pictures/Workflow_For_Temporal_Server_Side.png)
 
-
 Currently, we know the valid period of each tile. This period begins at the earliest starting date among the city objects in the tile and end at the latest ending date among these. It might be possible that some objects don't exist at a certain date for which a tile is diplayed ( because the date is in the valid period of the tile but not in the valid period of the object).
 The problem is that with the method proposed above, we don't know the valid period of a city object on the client side. For that, we propose the following method:
   
 Currently, in the gltf file each geometry has an id named: batch_id. In the b3dm header there is metadata associated to each batch_id, we use these metadata to add the temporal information to the geometries.
 In the client, we use these temporal information to know if a city object should be displayed or not. This comparison process is done in the shaders.
 
+The explication of tile and b3dm:
 ![](Pictures/B3dmExplication.png)
