@@ -19,18 +19,21 @@ The workflow is described [here](https://github.com/MEPP-team/RICT/blob/master/D
 
 Note: The client (iTowns) only knows the hierarchy of the tiles and when it needs to display a region, it gets the geometries of the tiles that are in this region.
 
-Each cityGML object natively has a `creationDate` and a `terminationDate` attribute as shown illustrated on the following diagram extracted from CityGML 2.0 documentation):
+Each cityGML object natively has a `creationDate` and a `terminationDate` attribute as shown illustrated on the following diagram (extracted from CityGML 2.0 documentation):
 ![](Pictures/CityGMLCore.png)
 
-We have two choices to use this temporal information:
+We have one choice (and two solutions) in order to use this temporal information:
 
-1. The first choice
+1. Solution A: leave this information on the server side
+   We leave the temporal information on the server side (the database). When the client wants to display a region at a date d, it requests the server for the tiles 
+    - for this region 
+    - fort this target date d 
+    - and also provides the current display date (0 if not applicable). 
+  To answer, the server computes the difference expressed in terms of city objects between the current display date and the target date d. For example this difference adds "new" buildings to the city state (i.e. buildings that are not present at current display data) and "removes" buildings from the city state (i.e. buildings that are present at current display date but not present anymore at the target date).
+   Note: sending such a "city difference" requires the technical ability to specify city objects that are "removed" and thus should not be displayed anymore. In other terms using "city differences" requires a mean to distinguish addition from deletion when sending the city objects. Could this information be located in the metadata that b3dm can add to the Gltf geometries ? 
 
-We leave this information in the database. When the client wants to display a region at a date d, it asks to the server the tiles in this region at this date d and also sends the actual display date (0 if not applicable). The server computes the new city objects at this date d compared to the actual date of display and send them to the client. There is a problem for the city objects that should not be displayed anymore (how to know that we shouldn’t display them?). We could send this information to the client in addition to the new city objects.
-
-2. The second choice
-
-We propose a 4D evolution of 3D-tiles (4D-tiles ?) : 3D-tiles + temporal. Each tile has then a bounding volume and a temporal interval of existence (corresponding to creationDate and terminationDate). We then need to change the way tilesets are constructed for considering the temporal information. Indeed, if we don't, we might have tiles with objects close to each other in the spatial dimension but existing on very disparate time periods. On the client side, we will choose if a tile is displayed not only based on its 3D bounding volume but also on its temporal existence. If a tile is displayed at a date d but a city object in the tile doesn't exist at this date d, then we will use culling process to not display this city object (kind of a temporal culling by city object).
+2. Solution B: 
+  We propose a 4D evolution of 3D-tiles (4D-tiles ?) : 3D-tiles + temporal. With this evolutoin, each tile has then a bounding volume as well as an additional temporal interval of existence (corresponding to `creationDate` and `terminationDate` attributes). This requires to change the way tilesets are constructed in order to add the temporal information. Indeed, if we don't, we might have tiles with objects close to each other in the spatial dimension but existing on very disparate time periods. On the client side, we will choose if a tile is displayed not only based on its 3D bounding volume but also on its temporal existence. If a tile is displayed at a date d but a city object in the tile doesn't exist at this date d, then we will use culling process to not display this city object (kind of a temporal culling by city object).
 
 We choose solution 2.
 
