@@ -19,8 +19,7 @@ The workflow is described [here](https://github.com/MEPP-team/RICT/blob/master/D
 
 Note: The client (iTowns) only knows the hierarchy of the tiles and when it needs to display a region, it gets the geometries of the tiles that are in this region.
 
-Each city object has a creationDate and a terminationDate (refer to the following schema extracted from CityGML 2.0 documentation):
-
+Each cityGML object natively has a `creationDate` and a `terminationDate` attribute as shown illustrated on the following diagram extracted from CityGML 2.0 documentation):
 ![](Pictures/CityGMLCore.png)
 
 We have two choices to use this temporal information:
