@@ -1,13 +1,20 @@
-## Design notes of [this issue](https://github.com/MEPP-team/RICT/issues/16)
+## Design notes of [need 17](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Needs/Need017.md)
 
-We chose to contribute to 3dtiles standard because it is an emerging standard for streaming 3d urban data to the web which has a strong community and provides good results. Plus, its management is implemented in iTowns and our solution is based on iTowns framework for now. (it is also used by Cesium by the way).
+We chose to contribute to 3dtiles standard because it:
+ - is a promising emerging standard for streaming 3d urban data over the web  
+ - has a strong community a
+ - is efficient  
+ - is implemented in iTowns (and our solution is based on iTowns framework for now).
+ - is also used by Cesium.
 
-The workflow is described [here](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Needs/Need021.md#notes). This design note answers parts 3 to 5: 
+The workflow is described [here](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Needs/Need021.md#notes). This design note answers parts 3 to 5 of this workflow that goes: 
 
 ````
 3. the 3Dtiles-server forwards the request to a 3DBCity server
-4. the 3DBCity server replies with a collection of a cityobjects to the 3Dtiles-server
-5. 3Dtiles-server packages the answer into a b3dm object that it handles over to the iTowns framework
+4. the 3DBCity server replies with a collection of a cityobjects 
+   to the 3Dtiles-server
+5. 3Dtiles-server packages the answer into a b3dm object that it 
+   handles over to the iTowns framework
 ````
 
 Note: The client (iTowns) only knows the hierarchy of the tiles and when it needs to display a region, it gets the geometries of the tiles that are in this region.
