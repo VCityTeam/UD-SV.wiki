@@ -2,15 +2,20 @@ Reference pictures for this meeting:
  - [Diagram of this need](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Needs/Need021.md)
  - [Diagram of this design note](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Design/DesignNote017.md)
 
-Currently the Building-Server code is in repository BS-V1 (first version). This code will evolve for the following  reasons:
+Currently the Building-Server code is in repository BS-V1 (first version).
+![](../Pictures/BS-V1_2017_10_09.jpg)
+
+This code will evolve for the following  reasons:
  - easier to deploy (no need for a server)
  - simplify the architecture: BS-V1 will become two different repositories
  
-    * BS-Py3DTiles that basically is the simplification of BS-V1 in order to placed back Py3DTiles as a module to demonstrate how to build a tile-sets for a simple application. The required simplification concerns using only files for storage (as opposed to DB). Note that **dynamic aspects (adding a building or removing a building) won't be ported** (will be lost). 
+    * BS-Py3DTiles that basically is the simplification of BS-V1 in order to placed back Py3DTiles as a module to demonstrate how to build a tile-sets for a simple application. The required simplification concerns using only files for storage (as opposed to DB). Note that **dynamic aspects (adding a building or removing a building) won't be ported** (will be lost).
+      ![](../Pictures/BS-Py3DTiles_2017_10_09.jpg) 
     * BS-V2 (evolution de BS-V1) that will re-use only the Py3DTiles layer and provide advanced features while remaining based on the usage of a DB. Note that the `processDB` part will end up in a separate repository.
 
  * EBO: what repository should VJA follow ? BD-Py3DTiles or BS-V2 ? (think of blending the features of BS-V2 with VJA's temporality)
-   - JGA: VJA has a PostGIS server (as build with 3DCityDB). 3DUse has services that will offer services:
+   - JGA: VJA has a PostGIS server (as build with 3DCityDB). 3DUse (the server par) that will has services offering functionalities like:
+     ![](../Pictures/3DUSE-Server_features_2017_10_09.jpg)
      * build-3DTiles without temporality: extract the geometries to a file, and simply call BS-Py3DTiles
      * build-3DTiles with temporality: same process but add temporality by forking BS-Py3DTiles to a BS-Py3DTiles-temporal. This fork is required because Py3Dtiles is not temporality aware.
    - VJA: could we adapt the migration for BDSV1 to BS-Py3DTiles in order to minimize code replication with BS-Py3DTiles-temporal ?
