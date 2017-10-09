@@ -1,4 +1,5 @@
 Topic meetings
+ * 2017 10 09: [[Building server evolution|2017_10_09_-_Building_server_revolution]]
  * 2017 06 29: [[3DCityDB iTowns adapter - Plan A|2017_06_29_-_3DCityDB_iTowns_adapter]]
  * 2017 06 21: [[architecture next step|2017_06_21_-_Architecture_next_step]]
  * 2017 06 12: [[3DCityDB iTowns adapter|2017_06_12_-_3DCityDB_iTowns_adapter]]
