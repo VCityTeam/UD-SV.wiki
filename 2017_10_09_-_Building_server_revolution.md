@@ -1,7 +1,7 @@
 Reasons for change:
  - easier to deploy (no need for a server)
  - simplify the architecture:
-    * BDSV1 (first version) that will be simplified and placed in BS-Py3DTiles as a module to demonstrate how to build a tileset for a simple application that uses only files for storage (as opposed to DB). Note that dynamic aspects (adding a building or removing a building) won't be ported (will be lost) 
+    * BDSV1 (first version) that will be simplified and placed in BS-Py3DTiles as a module to demonstrate how to build a tileset for a simple application that uses only files for storage (as opposed to DB). Note that dynamic aspects (adding a building or removing a building) won't be ported (will be lost). 
     * BDSV2 (evolution de BDSV1) that will re-use only the Py3DTiles layer and provide advanced features and be based on using DB. Note that the processDB part will end up in a separate repository.
 
  * EBO: what should VJA follow ? BD-Py3DTiles or BDSV2 ? (think of blending the features of BDSV2 with VJA's temporality)
@@ -14,7 +14,8 @@ Reasons for change:
       - JGA: indeed. But is this really a required feature for FabPat.
    - VJA: what about building attributes ?
       - JGA: this can a separate service offered by 3DUSE that can interrogate the original DB with the building ID. 
- * JGA-VJA: there is no hope to reunite (merge) BS-Py3DTiles-temporal and BDVS2 because 
+ * JGA-VJA: there is no hope to reunite (merge) BS-Py3DTiles-temporal and BDVS2 because
+    - JGA: it would require to rewrite the algorithm of scene personalization. Besides all the algorithm assumes that all buildings are constantly present (as opposed to some building present only at some times). For example it would be hard to use the geometry generalization of building (simplify it's representation, e.g. with different LOD, at rendering time) when some building are not present at some historical periods.
 
  * EBO: how to factorize code between Py3DTiles-temporal and BS-Py3DTiles-temporal ?
    - VJA: 
@@ -22,3 +23,9 @@ Reasons for change:
       * CreateGraph will change but Create_3D-tiles won't.  
       * GetTileSet.Json doesn't need changes
       * GetTiles.b3Dm a priori doesn't need to change (expect that the temporal will be in the semantic part). When the JS client recieves data is analyses the tags and adapts its behavior accordingly (which will require ITowns server)
+
+ * JGA: concerning the evolution/introduction of temporality in 3Dtiles, VJA should follow what happens in Cesium
+
+### Organisation of work
+ * VJA/JGA: VJA should use the MEPP-Team for of Py3DTiles that JGA will share for porting BSV1 so that there is only a single fork.
+ * JGA: they are some independent ongoing modifications (refactoring) of Py3DTiles that shouldn't impact VJA's work expect for call renames (WKB to B3Dm will be added). Gltf "techniques" will disappear but this will simplify work.  
