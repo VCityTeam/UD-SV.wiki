@@ -11,8 +11,16 @@
 In iTowns2 : [Layer.js](https://github.com/iTowns/itowns2/blob/master/src/Scene/Layer.js)
 
   * Geometry Layer : Contains the tiles of the globe (geometry + images)
+  * The sequence diagram goes
+     1. Initialization of the data set: preprocessDataLayer that is done once and at a global (layer) level and that pulls the 3DTiles defined by some URL
+     2. Initialization of the update: pre-update() (technically a callback): 
+         - called at each step of the Itowns engine i.e. each time the screen must be refreshed and at the level of the lavyer) 
+     3. update() (technically callback):  
+       * called for each object of the layer (e.g. tiles of the geometry layer) 
+       * returns all the objects that must updated (recursively). 
+       * It is itowns/src/Core/Mainloop.js that collects those objects (in need of update) and calls update() on the returned objects (until they are all updated).  
+  * Layers linked to other layers only have one "callback" function (update())
 
-  * Layers linked to the scene have two "callback" functions named preupdate() (called at each step of the Itowns engine) and update() (called for each object of the layer; e.g. tiles of the geometry layer). Layers linked to other layers only have one "callback" function (update()). 
 
 ## General Itowns2 informations
 
