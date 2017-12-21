@@ -11,7 +11,7 @@
 In iTowns2 : [Layer.js](https://github.com/iTowns/itowns2/blob/master/src/Scene/Layer.js)
 
  * Geometry Layer : Contains the tiles of the globe (geometry + images)
- * The sequence diagram goes
+ * The sequence diagram goes (refer [here for an hopefully clearer explanation](https://github.com/MEPP-team/RICT/blob/master/Doc/iTowns/Doc.md#concerning-the-initializationupdate-of-a-layer-data))
      1. Initialization of the data set: `preprocessDataLayer` that is 
         * defined in a provider 
         * called only once per layer level
