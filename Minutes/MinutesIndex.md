@@ -1,6 +1,5 @@
 Topic meetings
  * 2018 02 07: [[Demo RICT-UDV with Bruno Tellez|2018_02_07_Demo_RICT_UDV]]
- * [[a|2018_02_07_Demo_RICT_UDV]]
  * 2017 11 08: [[Exploring other storage mechanisms| 2017_11_08_ _Exploring_Storage_Mechanisms]]
  * 2017 10 09: [[Building server evolution|2017_10_09_-_Building_server_revolution]]
  * 2017 06 29: [[3DCityDB iTowns adapter - Plan A|2017_06_29_-_3DCityDB_iTowns_adapter]]
