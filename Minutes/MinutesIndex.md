@@ -1,5 +1,5 @@
 Topic meetings
- * 2018 02 07: [[Demo RICT-UDV with Bruno Tellez|Demo_rict]]
+ * 2018 02 07: [[Demo RICT-UDV with Bruno Tellez|2018_02_07_Demo_RICT_UDV]]
  * [[a|2018_02_07_Demo_RICT_UDV]]
  * 2017 11 08: [[Exploring other storage mechanisms| 2017_11_08_ _Exploring_Storage_Mechanisms]]
  * 2017 10 09: [[Building server evolution|2017_10_09_-_Building_server_revolution]]
