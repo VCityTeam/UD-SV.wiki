@@ -16,3 +16,5 @@ In order to achieve this goal, on needs to:
  - possibly adapt Py3Dtiles for the above to work
  - provide associated documentation (architecture, user, developer and technical documentations)
  
+Notes:
+ - Maybe envision to use the sub-model considered by CityJSON (by opposition to the full CityGML
