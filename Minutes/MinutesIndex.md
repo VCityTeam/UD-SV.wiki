@@ -13,6 +13,7 @@ Topic meetings
  * 2017 03 16: [[what about Hadoop / Apache Spark usage ?|2017_03_16_-_Using_Apache_Spark]]
 
 Notes
+ * 2018 04 17: [[Import Alpaca in UDV|2018_04_17_-_Import_Alpaca_in_UDV]]
  * 2018 03 22: [[Simplify building-server/Py3DTile architecture|2017_03_22_-_Simplify_building-server_Py3DTile architecture]]
  * 2017 05 12: [[Installing 3DCityDB|2017_05_12_-_iTowns_over_3DCityDB_install_notes.md]]
 
