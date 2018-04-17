@@ -172,3 +172,14 @@ http://localhost:8080/dist/udvcore.js:1:11
 jQuery seems to be invoked by alpaca which doesn't knows it.
 
 Brutally adding jquery from node modules in Demo.html with the following line: `    <script src="../node_modules/jquery/dist/jquery.min.js"></script>` works. 
+
+However this is not ideal and a better solution is to configure webpack to replace any `$` or `jQuery` occurences by `jquery` which corresponds to the name of the node module. To do that, you need to add the following to webpack.config.js:
+
+````
+    plugins: [
+        new webpack.ProvidePlugin({
+            $: "jquery",
+            jQuery: "jquery"
+        })
+````
+    ]
