@@ -160,6 +160,8 @@ http://localhost:8080/dist/udvcore.js:1:11
 
 jQuery seems to be invoked by alpaca which doesn't knows it.
 
+Brutally adding jquery from node modules in Demo.html with the following line: `http://localhost:8080/node_modules/jquery/dist/jquery.min.js` doesn't work.
+
 #### Known problems importing alpaca with webpack: 
 
 Only one person seems to have the same problem at the end of this thread: https://github.com/gitana/alpaca/issues/265 .
