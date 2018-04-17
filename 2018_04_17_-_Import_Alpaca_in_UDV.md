@@ -96,3 +96,6 @@ Module not found: Error: Can't resolve 'popper.js' in '/home/vincent/Documents/d
 Only one person seems to have the same problem at the end of this thread: https://github.com/gitana/alpaca/issues/265 .
 I've tried this solution which doesn't work either.
 
+Apparently there was an issue when using webpack to import alpaca a few month ago which has been resolved since (I checked in the package.json of alpaca downloaded using npm install): https://github.com/gitana/alpaca/issues/567 .
+
+Searching alpaca github repository for webpack doesn't give much more input than that...
