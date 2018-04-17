@@ -181,5 +181,5 @@ However this is not ideal and a better solution is to configure webpack to repla
             $: "jquery",
             jQuery: "jquery"
         })
-````
     ]
+````
