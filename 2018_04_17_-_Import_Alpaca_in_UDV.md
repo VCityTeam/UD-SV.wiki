@@ -22,8 +22,6 @@ According to [Alpaca's doc](http://www.alpacajs.org/index.html), to use it with 
     <script type="text/javascript" src="//code.cloudcms.com/alpaca/1.5.24/bootstrap/alpaca.min.js"></script>
 ````
 
-Is alpaca not well packaged or are jquery, bootstrap and handlebars 'peerDependencies' or something alike ?? 
-
 Note that using this solution wouldn't fit "UDV philosophy" which is that each "Module" is independant and contains all of its components (js, html, css) so that when building a Demo it is possible to call it using something like `var mod = new udvcore.module();`
 
 ### Use Alpaca with npm
@@ -53,3 +51,48 @@ Module not found: Error: Can't resolve 'bootstrap' in '/home/vincent/Documents/d
  @ multi es6-promise ./src/Main.js
 ````
 *Note: `import * as alp from alpaca` doesn't work either*
+
+There is still errors after installing (using npm install) bootstrap, jquery and handlebars:
+
+````
+WARNING in ./~/handlebars/lib/index.js
+require.extensions is not supported by webpack. Use a loader instead.
+ @ ./~/alpaca/dist/alpaca/bootstrap/alpaca.js 12:52-73 17:8-70
+ @ ./src/Modules/Documents/Contribute.js
+ @ ./src/Main.js
+ @ multi (webpack)-dev-server/client?http://localhost:8080 webpack/hot/dev-server es6-promise ./src/Main.js
+
+WARNING in ./~/handlebars/lib/index.js
+require.extensions is not supported by webpack. Use a loader instead.
+ @ ./~/alpaca/dist/alpaca/bootstrap/alpaca.js 12:52-73 17:8-70
+ @ ./src/Modules/Documents/Contribute.js
+ @ ./src/Main.js
+ @ multi (webpack)-dev-server/client?http://localhost:8080 webpack/hot/dev-server es6-promise ./src/Main.js
+
+WARNING in ./~/handlebars/lib/index.js
+require.extensions is not supported by webpack. Use a loader instead.
+ @ ./~/alpaca/dist/alpaca/bootstrap/alpaca.js 12:52-73 17:8-70
+ @ ./src/Modules/Documents/Contribute.js
+ @ ./src/Main.js
+ @ multi (webpack)-dev-server/client?http://localhost:8080 webpack/hot/dev-server es6-promise ./src/Main.js
+
+ERROR in ./~/handlebars/lib/index.js
+Module not found: Error: Can't resolve 'fs' in '/home/vincent/Documents/dev/UDV/UDV-Core/node_modules/handlebars/lib'
+ @ ./~/handlebars/lib/index.js 17:11-24
+ @ ./~/alpaca/dist/alpaca/bootstrap/alpaca.js
+ @ ./src/Modules/Documents/Contribute.js
+ @ ./src/Main.js
+ @ multi (webpack)-dev-server/client?http://localhost:8080 webpack/hot/dev-server es6-promise ./src/Main.js
+
+ERROR in ./~/bootstrap/dist/js/bootstrap.js
+Module not found: Error: Can't resolve 'popper.js' in '/home/vincent/Documents/dev/UDV/UDV-Core/node_modules/bootstrap/dist/js'
+ @ ./~/bootstrap/dist/js/bootstrap.js 7:101-121
+ @ ./~/alpaca/dist/alpaca/bootstrap/alpaca.js
+ @ ./src/Modules/Documents/Contribute.js
+ @ ./src/Main.js
+ @ multi (webpack)-dev-server/client?http://localhost:8080 webpack/hot/dev-server es6-promise ./src/Main.js
+````
+
+Only one person seems to have the same problem at the end of this thread: https://github.com/gitana/alpaca/issues/265 .
+I've tried this solution which doesn't work either.
+
