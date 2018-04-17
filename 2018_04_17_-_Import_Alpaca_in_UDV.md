@@ -171,4 +171,4 @@ http://localhost:8080/dist/udvcore.js:1:11
 
 jQuery seems to be invoked by alpaca which doesn't knows it.
 
-Brutally adding jquery from node modules in Demo.html with the following line: `http://localhost:8080/node_modules/jquery/dist/jquery.min.js` works.
+Brutally adding jquery from node modules in Demo.html with the following line: `    <script src="../node_modules/jquery/dist/jquery.min.js"></script>` works. 
