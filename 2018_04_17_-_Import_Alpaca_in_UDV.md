@@ -95,6 +95,71 @@ Module not found: Error: Can't resolve 'popper.js' in '/home/vincent/Documents/d
 
 Note that installing bootstrap introduces the error about 'popper.js' and installing handlerbars the other errors and warnings.
 
+According to [bootstrap's doc](https://getbootstrap.com/docs/4.0/getting-started/webpack/) for using it within a webpack app, you need to npm install jQuery and popper. 
+
+jQuery has already been installed for alpaca, and installing popper makes the error disappear.
+
+For the handlebars warning and error. There is a solution [here](https://github.com/wycats/handlebars.js/issues/1174) which works. Just add this to the webpack.config.js:
+
+````
+resolve: {
+    alias: {
+       handlebars: 'handlebars/dist/handlebars.min.js'
+    }
+}
+````
+
+Ok so now no warning nor errors when running npm install and npm start. However, running the app doesn't work; the error is:
+
+````
+ReferenceError: jQuery is not defined[Learn More]
+udvcore.js%20line%204149%20%3E%20eval:7985:1
+<anonymous>
+alpaca.js:7982
+<anonymous>
+alpaca.js:12
+<anonymous>
+alpaca.js:2
+<anonymous>
+alpaca.js:1
+<anonymous>
+http://localhost:8080/dist/udvcore.js:4149:1
+__webpack_require__
+http://localhost:8080/dist/udvcore.js:670:12
+fn
+http://localhost:8080/dist/udvcore.js:96:20
+<anonymous>
+Contribute.js:3
+<anonymous>
+http://localhost:8080/dist/udvcore.js:4185:1
+__webpack_require__
+http://localhost:8080/dist/udvcore.js:670:12
+fn
+http://localhost:8080/dist/udvcore.js:96:20
+<anonymous>
+webpack-internal:///299:80:19
+<anonymous>
+http://localhost:8080/dist/udvcore.js:4104:1
+__webpack_require__
+http://localhost:8080/dist/udvcore.js:670:12
+fn
+http://localhost:8080/dist/udvcore.js:96:20
+<anonymous>
+http://localhost:8080/dist/udvcore.js:6798:18
+__webpack_require__
+http://localhost:8080/dist/udvcore.js:670:12
+<anonymous>
+http://localhost:8080/dist/udvcore.js:719:18
+<anonymous>
+http://localhost:8080/dist/udvcore.js:11:18
+webpackUniversalModuleDefinition
+http://localhost:8080/dist/udvcore.js:9:21
+<anonymous>
+http://localhost:8080/dist/udvcore.js:1:11
+````
+
+jQuery seems to be invoked by alpaca which doesn't knows it.
+
 #### Known problems importing alpaca with webpack: 
 
 Only one person seems to have the same problem at the end of this thread: https://github.com/gitana/alpaca/issues/265 .
