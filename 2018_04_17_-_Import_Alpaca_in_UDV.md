@@ -52,6 +52,17 @@ Module not found: Error: Can't resolve 'bootstrap' in '/home/vincent/Documents/d
 ````
 *Note: `import * as alp from alpaca` doesn't work either*
 
+#### Known problems importing alpaca with webpack: 
+
+Only one person seems to have the same problem at the end of this thread: https://github.com/gitana/alpaca/issues/265 .
+I've tried this solution which doesn't work either.
+
+Apparently there was an issue when using webpack to import alpaca a few month ago which has been resolved since (I checked in the package.json of alpaca downloaded using npm install): https://github.com/gitana/alpaca/issues/567 .
+
+Searching alpaca github repository for webpack doesn't give much more input than that...
+
+#### Resuming install attempts
+
 There is still errors after installing (using npm install) bootstrap, jquery and handlebars:
 
 ````
@@ -160,13 +171,4 @@ http://localhost:8080/dist/udvcore.js:1:11
 
 jQuery seems to be invoked by alpaca which doesn't knows it.
 
-Brutally adding jquery from node modules in Demo.html with the following line: `http://localhost:8080/node_modules/jquery/dist/jquery.min.js` doesn't work.
-
-#### Known problems importing alpaca with webpack: 
-
-Only one person seems to have the same problem at the end of this thread: https://github.com/gitana/alpaca/issues/265 .
-I've tried this solution which doesn't work either.
-
-Apparently there was an issue when using webpack to import alpaca a few month ago which has been resolved since (I checked in the package.json of alpaca downloaded using npm install): https://github.com/gitana/alpaca/issues/567 .
-
-Searching alpaca github repository for webpack doesn't give much more input than that...
+Brutally adding jquery from node modules in Demo.html with the following line: `http://localhost:8080/node_modules/jquery/dist/jquery.min.js` works.
