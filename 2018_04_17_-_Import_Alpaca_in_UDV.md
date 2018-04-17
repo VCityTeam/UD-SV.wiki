@@ -1,0 +1,32 @@
+# Notes on importing Alpaca in UDV
+
+[Alpaca](http://www.alpacajs.org/index.html) is a js lib for forms generation. Our purpose is to import it using npm and webpack. These notes can be useful for other lib importation...
+
+### CDN vs npm
+
+Alpaca demos make use of [CDN](https://developer.mozilla.org/en-US/docs/Glossary/CDN). It seems to be a good solution widely used and stable. However, our packaging system is based on using npm + webpack and using only this framework would be clearer.
+
+### Use Alpaca using CDN
+
+According to [Alpaca's doc](http://www.alpacajs.org/index.html), to use it with CDNs, you need to fetch the code of jquery, bootstrap, handlebars and alpaca + to add the bootstrap stylesheet and the alpaca stylesheet:
+
+````
+    <!-- dependencies (jquery, handlebars and bootstrap) -->
+    <script type="text/javascript" src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.0.5/handlebars.min.js"></script>
+    <link type="text/css" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css" rel="stylesheet"/>
+    <script type="text/javascript" src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+     
+    <!-- alpaca -->
+    <link type="text/css" href="//code.cloudcms.com/alpaca/1.5.24/bootstrap/alpaca.min.css" rel="stylesheet"/>
+    <script type="text/javascript" src="//code.cloudcms.com/alpaca/1.5.24/bootstrap/alpaca.min.js"></script>
+````
+
+Is alpaca not well packaged or are jquery, bootstrap and handlebars 'peerDependencies' or something alike ?? 
+
+### Use Alpaca with npm
+
+The [Download section](http://www.alpacajs.org/download.html) says that one only need to do an `npm install alpaca` to download it in your project. However, doing this and adding `import 'alpaca'` to your js file fails when running `npm start`:
+
+````
+````
