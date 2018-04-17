@@ -2,7 +2,7 @@
 
 [Alpaca](http://www.alpacajs.org/index.html) is a js lib for forms generation. Our purpose is to import it using npm and webpack. These notes can be useful for other lib importation...
 
-### CDN vs npm
+### CDN vs npm
 
 Alpaca demos make use of [CDN](https://developer.mozilla.org/en-US/docs/Glossary/CDN). It seems to be a good solution widely used and stable. However, our packaging system is based on using npm + webpack and using only this framework would be clearer. 
 
