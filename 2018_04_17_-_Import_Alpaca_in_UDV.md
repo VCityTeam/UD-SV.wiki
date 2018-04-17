@@ -6,7 +6,7 @@
 
 Alpaca demos make use of [CDN](https://developer.mozilla.org/en-US/docs/Glossary/CDN). It seems to be a good solution widely used and stable. However, our packaging system is based on using npm + webpack and using only this framework would be clearer. 
 
-### Use Alpaca using CDN
+### Use Alpaca with CDNs
 
 According to [Alpaca's doc](http://www.alpacajs.org/index.html), to use it with CDNs, you need to fetch the code of jquery, bootstrap, handlebars and alpaca + to add the bootstrap stylesheet and the alpaca stylesheet:
 
@@ -24,7 +24,7 @@ According to [Alpaca's doc](http://www.alpacajs.org/index.html), to use it with 
 
 Is alpaca not well packaged or are jquery, bootstrap and handlebars 'peerDependencies' or something alike ?? 
 
-Note that using this solution wouldn't fit "UDV philosophy" which is that each "Module" is independant and contains all of its components (js, html, css) so that when building a Demo it is possible to call it using something like `var mod = new udvcore.module();
+Note that using this solution wouldn't fit "UDV philosophy" which is that each "Module" is independant and contains all of its components (js, html, css) so that when building a Demo it is possible to call it using something like `var mod = new udvcore.module();`
 
 ### Use Alpaca with npm
 
@@ -52,4 +52,4 @@ Module not found: Error: Can't resolve 'bootstrap' in '/home/vincent/Documents/d
  @ ./src/Main.js
  @ multi es6-promise ./src/Main.js
 ````
-*Note: ̀`import * as alp from alpaca` doesn't work either*
+*Note: `import * as alp from alpaca` doesn't work either*
