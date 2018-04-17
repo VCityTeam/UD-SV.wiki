@@ -4,7 +4,7 @@
 
 ### CDN vs npm
 
-Alpaca demos make use of [CDN](https://developer.mozilla.org/en-US/docs/Glossary/CDN). It seems to be a good solution widely used and stable. However, our packaging system is based on using npm + webpack and using only this framework would be clearer.
+Alpaca demos make use of [CDN](https://developer.mozilla.org/en-US/docs/Glossary/CDN). It seems to be a good solution widely used and stable. However, our packaging system is based on using npm + webpack and using only this framework would be clearer. 
 
 ### Use Alpaca using CDN
 
@@ -24,9 +24,32 @@ According to [Alpaca's doc](http://www.alpacajs.org/index.html), to use it with 
 
 Is alpaca not well packaged or are jquery, bootstrap and handlebars 'peerDependencies' or something alike ?? 
 
+Note that using this solution wouldn't fit "UDV philosophy" which is that each "Module" is independant and contains all of its components (js, html, css) so that when building a Demo it is possible to call it using something like `var mod = new udvcore.module();
+
 ### Use Alpaca with npm
 
 The [Download section](http://www.alpacajs.org/download.html) says that one only need to do an `npm install alpaca` to download it in your project. However, doing this and adding `import 'alpaca'` to your js file fails when running `npm start`:
 
 ````
+ERROR in ./~/alpaca/dist/alpaca/bootstrap/alpaca.js
+Module not found: Error: Can't resolve 'jquery' in '/home/vincent/Documents/dev/UDV/UDV-Core/node_modules/alpaca/dist/alpaca/bootstrap'
+ @ ./~/alpaca/dist/alpaca/bootstrap/alpaca.js 12:33-50 17:8-70
+ @ ./src/Modules/Documents/Contribute.js
+ @ ./src/Main.js
+ @ multi es6-promise ./src/Main.js
+
+ERROR in ./~/alpaca/dist/alpaca/bootstrap/alpaca.js
+Module not found: Error: Can't resolve 'handlebars' in '/home/vincent/Documents/dev/UDV/UDV-Core/node_modules/alpaca/dist/alpaca/bootstrap'
+ @ ./~/alpaca/dist/alpaca/bootstrap/alpaca.js 12:52-73 17:8-70
+ @ ./src/Modules/Documents/Contribute.js
+ @ ./src/Main.js
+ @ multi es6-promise ./src/Main.js
+
+ERROR in ./~/alpaca/dist/alpaca/bootstrap/alpaca.js
+Module not found: Error: Can't resolve 'bootstrap' in '/home/vincent/Documents/dev/UDV/UDV-Core/node_modules/alpaca/dist/alpaca/bootstrap'
+ @ ./~/alpaca/dist/alpaca/bootstrap/alpaca.js 12:75-95 17:8-70
+ @ ./src/Modules/Documents/Contribute.js
+ @ ./src/Main.js
+ @ multi es6-promise ./src/Main.js
 ````
+*Note: ̀`import * as alp from alpaca` doesn't work either*
