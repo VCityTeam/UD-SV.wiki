@@ -93,6 +93,10 @@ Module not found: Error: Can't resolve 'popper.js' in '/home/vincent/Documents/d
  @ multi (webpack)-dev-server/client?http://localhost:8080 webpack/hot/dev-server es6-promise ./src/Main.js
 ````
 
+Note that installing bootstrap introduces the error about 'popper.js' and installing handlerbars the other errors and warnings.
+
+#### Known problems importing alpaca with webpack 
+
 Only one person seems to have the same problem at the end of this thread: https://github.com/gitana/alpaca/issues/265 .
 I've tried this solution which doesn't work either.
 
