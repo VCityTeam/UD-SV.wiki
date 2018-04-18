@@ -34,6 +34,13 @@ Configure webpack to replace any `$` or `jQuery` occurences by `jquery` in the m
     ]
 ````
 
+To use alpaca and jquery, add the following at the top of the files using them:
+
+````
+import $ from 'jquery';
+import 'alpaca'; 
+````
+
 ## Explainations
  
 ### CDN vs npm
