@@ -2,6 +2,40 @@
 
 [Alpaca](http://www.alpacajs.org/index.html) is a js lib for forms generation. Our purpose is to import it using npm and webpack. These notes can be useful for other lib importation...
 
+## Answer
+
+Install the following libraries:
+
+````
+npm install alpaca 
+npm install bootstrap # dependency of alpaca
+npm install popper # dependency of bootstrap
+npm install jquery # dependency of alpaca
+npm install handlebars # dependency of alpaca
+````
+Configure webpack to look for the right handlebars js file when bundling: Add the following to `webpack.config.js` :
+
+````
+resolve: {
+    alias: {
+       handlebars: 'handlebars/dist/handlebars.min.js'
+    }
+}
+````
+
+Configure webpack to replace any `$` or `jQuery` occurences by `jquery` in the modules it bundles (`jquery` being the right name of the node module). To do that, you need to add the following to webpack.config.js:
+
+````
+    plugins: [
+        new webpack.ProvidePlugin({
+            $: "jquery",
+            jQuery: "jquery"
+        })
+    ]
+````
+
+## Explainations
+ 
 ### CDN vs npm
 
 Alpaca demos make use of [CDN](https://developer.mozilla.org/en-US/docs/Glossary/CDN). It seems to be a good solution widely used and stable. However, our packaging system is based on using npm + webpack and using only this framework would be clearer. 
