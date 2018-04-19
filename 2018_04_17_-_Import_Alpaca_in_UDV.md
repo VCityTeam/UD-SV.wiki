@@ -9,7 +9,7 @@ Install the following libraries:
 ````
 npm install alpaca 
 npm install bootstrap # dependency of alpaca
-npm install popper # dependency of bootstrap
+npm install popper.js # dependency of bootstrap
 npm install jquery # dependency of alpaca
 npm install handlebars # dependency of alpaca
 ````
