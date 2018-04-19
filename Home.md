@@ -1,3 +1,3 @@
-Welcome to the RICT wiki.
+[[RICT project|https://github.com/MEPP-team/RICT]] wiki.
 
-Checkout the sidebar ----->
+The wiki is used to gather [[the meeting minutes, brainstorming sessions notes as well as general upstream reflections of technical surveys|MinutesIndex]].
