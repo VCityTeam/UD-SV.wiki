@@ -2,7 +2,7 @@
 
 [Alpaca](http://www.alpacajs.org/index.html) is a js lib for forms generation. Our purpose is to import it using npm and webpack. These notes can be useful for other lib importation...
 
-## Answer
+## Short story
 
 Install the following libraries:
 
@@ -41,7 +41,7 @@ import $ from 'jquery';
 import 'alpaca'; 
 ````
 
-## Explainations
+## Long story
  
 ### CDN vs npm
 
