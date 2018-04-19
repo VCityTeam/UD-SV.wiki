@@ -147,9 +147,9 @@ Module not found: Error: Can't resolve 'popper.js' in '/home/vincent/Documents/d
 
 Note that installing bootstrap introduces the error about 'popper.js' and installing handlerbars the other errors and warnings.
 
-According to [bootstrap's doc](https://getbootstrap.com/docs/4.0/getting-started/webpack/) for using it within a webpack app, you need to npm install jQuery and popper. 
+According to [bootstrap's doc](https://getbootstrap.com/docs/4.0/getting-started/webpack/) for using it within a webpack app, you need to npm install jquery and popper.js. 
 
-jQuery has already been installed for alpaca, and installing popper makes the error disappear.
+jQuery has already been installed for alpaca, and installing popper.js makes the error disappear.
 
 For the handlebars warning and error. There is a solution [here](https://github.com/wycats/handlebars.js/issues/1174) which works. Just add this to the webpack.config.js:
 
