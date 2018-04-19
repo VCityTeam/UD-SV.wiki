@@ -1,2 +1,1 @@
-- [[Developer|Developer]]
-- [[Minutes / Notes|MinutesIndex]]
+[[Minutes / Notes|MinutesIndex]]
