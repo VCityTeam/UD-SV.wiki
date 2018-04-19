@@ -224,34 +224,3 @@ However this is not ideal and a better solution is to configure webpack to repla
         })
     ]
 ````
-
-
-## Notes 19.04.2018
-Following all the instructions, the error remained:
-
-````
-ERROR in ./~/bootstrap/dist/js/bootstrap.js
-Module not found: Error: Can't resolve 'popper.js' in '/home/vcity/Documents/UDV.first/UDV/UDV-Core/node_modules/bootstrap/dist/js'
- @ ./~/bootstrap/dist/js/bootstrap.js 7:101-121
- @ ./~/alpaca/dist/alpaca/bootstrap/alpaca.js
- @ ./src/Modules/Contribution/Contribute.js
- @ ./src/Main.js
- @ multi (webpack)-dev-server/client?http://localhost:8080 webpack/hot/dev-server es6-promise ./src/Main.js
-````
-
-There is a solution [here](https://stackoverflow.com/questions/45660672/webpack-fails-to-load-bootstrap-v4-0-0-beta) that works.
-Install the popper.js library, which is is a completely different library than popper. 
-npm install popper.js
-
-And add the following to `webpack.config.js` in plugins:
-
-````
-plugins: [
-      new webpack.ProvidePlugin({
-        $:"jquery",
-        jQuery:"jquery",
-        Popper:['popper.js','default']
-      })
-    ]
-````
-
