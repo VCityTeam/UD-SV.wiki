@@ -12,7 +12,7 @@ Each number stands for one functionality we plan to design.
  - 1 : User interface to allow a city knowledgeable person to upload an extended documents.
 We propose two ways of uploading extended documents:
    -  1.1 bulk load : the user can import multiple files at once while uploading a csv file containing the links to the documents and the associated metadatas.
-1.2  - single file upload: the user can upload hes file and enter its metadatas by filling up a html form 
+   -  1.2 single file upload: the user can upload hes file and enter its metadatas by filling up a html form 
 The extended documents are stored on the RICT server.
 The choice for the design has been made and approved and the implementation has started.
 
