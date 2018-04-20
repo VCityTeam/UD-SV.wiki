@@ -1,0 +1,1 @@
+![](https://github.com/MEPP-team/RICT/blob/master/Doc/Devel/Design/images/20180414_Sandcastle.jpg)
