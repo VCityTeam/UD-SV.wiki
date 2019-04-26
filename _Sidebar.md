@@ -1,2 +1,2 @@
-- [[Projects |Projects]]
+- [[Projets |Projects]]
 - [[Minutes / Notes|MinutesIndex]]
